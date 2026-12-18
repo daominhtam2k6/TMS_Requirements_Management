@@ -1,0 +1,1943 @@
+{
+ "meta": {
+  "source": "Bai4_TMS_QuanLyYeuCau.xlsx (v2.1)"
+ },
+ "stakeholders": [
+  {
+   "Mã": "SH-01",
+   "Loại stakeholder": "Nhà tài trợ / ra quyết định",
+   "Stakeholder": "Ban Giám hiệu",
+   "Vai trò với hệ thống": "Phê duyệt dự án, ngân sách; dùng báo cáo để ra quyết định",
+   "Mối quan tâm chính": "Hiệu quả đào tạo, tỉ lệ đăng ký trực tuyến, báo cáo nhanh, tuân thủ quy chế",
+   "Ảnh hưởng": "Cao",
+   "Quan tâm": "Trung bình",
+   "Số lượng": "3 người"
+  },
+  {
+   "Mã": "SH-02",
+   "Loại stakeholder": "Chủ quy trình (Product Owner)",
+   "Stakeholder": "Trưởng phòng Đào tạo",
+   "Vai trò với hệ thống": "Đại diện nghiệp vụ, ưu tiên yêu cầu, nghiệm thu",
+   "Mối quan tâm chính": "Giảm thời gian xử lý đăng ký, xếp TKB; giảm sai sót",
+   "Ảnh hưởng": "Cao",
+   "Quan tâm": "Cao",
+   "Số lượng": "1 người"
+  },
+  {
+   "Mã": "SH-03",
+   "Loại stakeholder": "Người dùng nghiệp vụ (SME)",
+   "Stakeholder": "Chuyên viên Phòng Đào tạo",
+   "Vai trò với hệ thống": "Trực tiếp xử lý đăng ký, TKB, học vụ",
+   "Mối quan tâm chính": "Bớt nhập liệu thủ công, kiểm tra điều kiện tự động",
+   "Ảnh hưởng": "Trung bình",
+   "Quan tâm": "Cao",
+   "Số lượng": "8 người"
+  },
+  {
+   "Mã": "SH-04",
+   "Loại stakeholder": "Người dùng nghiệp vụ",
+   "Stakeholder": "Trưởng khoa / Trưởng bộ môn",
+   "Vai trò với hệ thống": "Lập kế hoạch giảng dạy, duyệt điểm, xem thống kê khoa",
+   "Mối quan tâm chính": "Phân công GV, theo dõi chất lượng đào tạo của khoa",
+   "Ảnh hưởng": "Trung bình",
+   "Quan tâm": "Trung bình",
+   "Số lượng": "12 người"
+  },
+  {
+   "Mã": "SH-05",
+   "Loại stakeholder": "Người dùng cuối",
+   "Stakeholder": "Giảng viên",
+   "Vai trò với hệ thống": "Xem lịch dạy, danh sách lớp, nhập điểm",
+   "Mối quan tâm chính": "Nhập điểm nhanh, ít giấy tờ, xem TKB cá nhân",
+   "Ảnh hưởng": "Trung bình",
+   "Quan tâm": "Trung bình",
+   "Số lượng": "≈ 350 người"
+  },
+  {
+   "Mã": "SH-06",
+   "Loại stakeholder": "Người dùng cuối",
+   "Stakeholder": "Sinh viên",
+   "Vai trò với hệ thống": "Đăng ký học phần, xem TKB, điểm, học phí",
+   "Mối quan tâm chính": "Đăng ký nhanh, không xếp hàng, thông tin minh bạch",
+   "Ảnh hưởng": "Trung bình",
+   "Quan tâm": "Cao",
+   "Số lượng": "≈ 10.000 người"
+  },
+  {
+   "Mã": "SH-07",
+   "Loại stakeholder": "Người dùng nghiệp vụ",
+   "Stakeholder": "Cố vấn học tập",
+   "Vai trò với hệ thống": "Theo dõi, tư vấn SV lớp phụ trách",
+   "Mối quan tâm chính": "Biết sớm SV có nguy cơ học vụ",
+   "Ảnh hưởng": "Thấp",
+   "Quan tâm": "Trung bình",
+   "Số lượng": "≈ 120 người"
+  },
+  {
+   "Mã": "SH-08",
+   "Loại stakeholder": "Người dùng nghiệp vụ",
+   "Stakeholder": "Phòng Khảo thí & ĐBCL",
+   "Vai trò với hệ thống": "Quản lý điểm, lịch thi, phúc khảo",
+   "Mối quan tâm chính": "Dữ liệu điểm chính xác, có lưu vết",
+   "Ảnh hưởng": "Trung bình",
+   "Quan tâm": "Cao",
+   "Số lượng": "6 người"
+  },
+  {
+   "Mã": "SH-09",
+   "Loại stakeholder": "Người dùng nghiệp vụ",
+   "Stakeholder": "Phòng Kế hoạch – Tài chính",
+   "Vai trò với hệ thống": "Tính và thu học phí, đối soát",
+   "Mối quan tâm chính": "Liên thông đăng ký – học phí, đối soát tự động",
+   "Ảnh hưởng": "Trung bình",
+   "Quan tâm": "Trung bình",
+   "Số lượng": "5 người"
+  },
+  {
+   "Mã": "SH-10",
+   "Loại stakeholder": "Vận hành kỹ thuật",
+   "Stakeholder": "Phòng CNTT / Quản trị hệ thống",
+   "Vai trò với hệ thống": "Vận hành hạ tầng, bảo mật, tích hợp",
+   "Mối quan tâm chính": "Uptime, bảo mật, dễ bảo trì, tích hợp SSO",
+   "Ảnh hưởng": "Cao",
+   "Quan tâm": "Trung bình",
+   "Số lượng": "4 người"
+  },
+  {
+   "Mã": "SH-11",
+   "Loại stakeholder": "Cơ quan quản lý / quy định",
+   "Stakeholder": "Bộ GD&ĐT, Phòng Pháp chế của trường",
+   "Vai trò với hệ thống": "Ban hành và giám sát quy chế đào tạo",
+   "Mối quan tâm chính": "Tuân thủ quy chế đào tạo tín chỉ, bảo vệ dữ liệu cá nhân",
+   "Ảnh hưởng": "Cao",
+   "Quan tâm": "Thấp",
+   "Số lượng": "—"
+  },
+  {
+   "Mã": "SH-12",
+   "Loại stakeholder": "Đội dự án",
+   "Stakeholder": "Tech Lead, QA Lead",
+   "Vai trò với hệ thống": "Đánh giá khả thi, kiểm thử yêu cầu",
+   "Mối quan tâm chính": "Yêu cầu rõ ràng, kiểm thử được",
+   "Ảnh hưởng": "Trung bình",
+   "Quan tâm": "Cao",
+   "Số lượng": "2 người"
+  }
+ ],
+ "needs": [
+  {
+   "NEED ID": "NEED-01",
+   "Tên NEED": "Giảm thời gian và sai sót xử lý đăng ký học phần",
+   "Phát biểu (vấn đề & mục tiêu)": "Phòng Đào tạo mất trung bình 5 ngày làm việc mỗi học kỳ để xử lý đăng ký thủ công cho ~10.000 SV, tỉ lệ sai sót ~3%, SV phải xếp hàng nộp phiếu. Cần giảm thời gian xử lý xuống dưới 1 ngày và sai sót dưới 0,1%.",
+   "Stakeholder": "SH-02, SH-03, SH-06",
+   "Origin (nguồn gốc)": "PV-02_TPDT (05/01/2027); QS-01_CVDT (06–13/01/2027); KS-02_SV",
+   "Loại nguồn": "Phỏng vấn + Quan sát + Khảo sát",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Lý do ưu tiên": "Vấn đề cốt lõi, lý do chính của dự án",
+   "Độ ổn định": "Cao",
+   "Chỉ số đo thành công": "Thời gian xử lý < 1 ngày; sai sót < 0,1%",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA1",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-02",
+   "Tên NEED": "Rút ngắn thời gian và loại bỏ trùng lịch khi xếp thời khóa biểu",
+   "Phát biểu (vấn đề & mục tiêu)": "Xếp TKB thủ công trên Excel mất 2–3 tuần mỗi học kỳ, ~5% lớp bị trùng phòng hoặc trùng giảng viên phải xếp lại sau công bố. Cần rút xuống dưới 1 tuần và không còn trùng lịch.",
+   "Stakeholder": "SH-02, SH-03, SH-04",
+   "Origin (nguồn gốc)": "PV-02_TPDT; WS-01_Khoa (12/01/2027)",
+   "Loại nguồn": "Phỏng vấn + Workshop",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Lý do ưu tiên": "TKB là đầu vào bắt buộc của đăng ký học phần",
+   "Độ ổn định": "Cao",
+   "Chỉ số đo thành công": "Thời gian xếp < 1 tuần; 0% xung đột",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA2",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-03",
+   "Tên NEED": "Giúp sinh viên nắm rõ lộ trình học tập và tiến độ tích lũy",
+   "Phát biểu (vấn đề & mục tiêu)": "SV không biết rõ môn nào học trước/sau, còn thiếu bao nhiêu tín chỉ; 15% SV năm cuối phát hiện thiếu tín chỉ và phải học kéo dài 1–2 học kỳ. Cần giảm tỉ lệ này xuống dưới 2%.",
+   "Stakeholder": "SH-06, SH-07",
+   "Origin (nguồn gốc)": "KS-02_SV (2.315 phản hồi); FG-02_SV; EM-01",
+   "Loại nguồn": "Khảo sát + Focus group + Empathy map",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Lý do ưu tiên": "Giá trị cao với SV nhưng không chặn vận hành học kỳ đầu",
+   "Độ ổn định": "Trung bình",
+   "Chỉ số đo thành công": "Tỉ lệ SV năm cuối thiếu tín chỉ < 2%",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA3",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-04",
+   "Tên NEED": "Rút ngắn thời gian công bố điểm và loại bỏ nhập liệu hai lần",
+   "Phát biểu (vấn đề & mục tiêu)": "GV nhập điểm vào Excel rồi nộp bản giấy, Phòng Khảo thí nhập lại; ~1,5% bảng điểm sai lệch; điểm công bố chậm 3–4 tuần sau thi. Cần công bố điểm trong ≤ 7 ngày sau hạn nộp và sai lệch bằng 0.",
+   "Stakeholder": "SH-05, SH-08, SH-04",
+   "Origin (nguồn gốc)": "KS-01_GV; FG-01_GV; PV-04_PKT (08/01/2027)",
+   "Loại nguồn": "Khảo sát + Focus group + Phỏng vấn",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Lý do ưu tiên": "Điểm là dữ liệu cốt lõi, ảnh hưởng xét học vụ",
+   "Độ ổn định": "Cao",
+   "Chỉ số đo thành công": "Công bố ≤ 7 ngày; 0 sai lệch do nhập lại",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA2",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-05",
+   "Tên NEED": "Cho người học và người dạy tự tra cứu thông tin đào tạo cá nhân",
+   "Phát biểu (vấn đề & mục tiêu)": "SV và GV phải xem bảng tin hoặc hỏi trực tiếp Phòng Đào tạo để biết TKB, lịch thi, điểm; mùa đăng ký có hơn 200 lượt hỏi/ngày. Cần giảm 70% lượt hỏi trực tiếp.",
+   "Stakeholder": "SH-05, SH-06, SH-03",
+   "Origin (nguồn gốc)": "QS-01_CVDT; KS-01_GV; KS-02_SV",
+   "Loại nguồn": "Quan sát + Khảo sát",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Lý do ưu tiên": "Giảm tải cho PĐT, tiền đề để đạt NEED-12",
+   "Độ ổn định": "Cao",
+   "Chỉ số đo thành công": "Giảm ≥ 70% lượt hỏi trực tiếp",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA3",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-06",
+   "Tên NEED": "Phát hiện sớm sinh viên có nguy cơ học vụ",
+   "Phát biểu (vấn đề & mục tiêu)": "Cảnh báo học vụ chỉ được xét thủ công sau cuối kỳ và thông báo khi SV đã sang kỳ mới; CVHT không kịp hỗ trợ. Cần cảnh báo từ giữa kỳ và giảm 30% số SV bị buộc thôi học trong 2 năm.",
+   "Stakeholder": "SH-07, SH-06, SH-03",
+   "Origin (nguồn gốc)": "PV-03_CVHT (14/01/2027); FG-02_SV; TL-04 (quy chế xử lý học vụ)",
+   "Loại nguồn": "Phỏng vấn nhóm + Focus group + Tài liệu",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Lý do ưu tiên": "Giá trị cao nhưng phụ thuộc dữ liệu điểm (NEED-04)",
+   "Độ ổn định": "Trung bình",
+   "Chỉ số đo thành công": "Giảm 30% SV bị buộc thôi học",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA2",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-07",
+   "Tên NEED": "Có số liệu thống kê đào tạo kịp thời để ra quyết định",
+   "Phát biểu (vấn đề & mục tiêu)": "Ban Giám hiệu và các khoa phải chờ 3–5 ngày để PĐT tổng hợp báo cáo thủ công, số liệu giữa các phòng thường không khớp. Cần xem được số liệu chính trong vòng 1 phút, cập nhật hằng ngày.",
+   "Stakeholder": "SH-01, SH-04",
+   "Origin (nguồn gốc)": "PV-01_BGH (04/01/2027); WS-01_Khoa",
+   "Loại nguồn": "Phỏng vấn + Workshop",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Lý do ưu tiên": "Quan trọng với lãnh đạo, chưa ảnh hưởng vận hành",
+   "Độ ổn định": "Trung bình",
+   "Chỉ số đo thành công": "Thời gian có báo cáo ≤ 1 phút",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA1",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-08",
+   "Tên NEED": "Liên thông đăng ký học phần với thu và đối soát học phí",
+   "Phát biểu (vấn đề & mục tiêu)": "Phòng KH–TC nhận danh sách đăng ký trễ 1 tuần, đối soát chuyển khoản thủ công, ~6% giao dịch phải tra cứu lại. Cần học phí tính ngay sau đăng ký và đối soát tự động ≥ 98% giao dịch.",
+   "Stakeholder": "SH-09, SH-06",
+   "Origin (nguồn gốc)": "PV-05_KHTC (11/01/2027)",
+   "Loại nguồn": "Phỏng vấn",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Lý do ưu tiên": "Giảm thất thu, nhưng có thể vận hành bán thủ công ở bản đầu",
+   "Độ ổn định": "Trung bình",
+   "Chỉ số đo thành công": "Đối soát tự động ≥ 98%",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA3",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-09",
+   "Tên NEED": "Tuân thủ quy chế đào tạo tín chỉ và thích ứng khi quy chế thay đổi",
+   "Phát biểu (vấn đề & mục tiêu)": "Mọi quy tắc đăng ký, xét học vụ phải đúng quy chế của Bộ GD&ĐT và của trường; hiện mỗi lần quy chế thay đổi phải sửa thủ công nhiều file, dễ áp dụng sai.",
+   "Stakeholder": "SH-11, SH-01, SH-02",
+   "Origin (nguồn gốc)": "TL-04 (Thông tư 08/2021/TT-BGDĐT, quy chế nội bộ); PV-01_BGH; PV-02_TPDT",
+   "Loại nguồn": "Phân tích tài liệu + Phỏng vấn",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Lý do ưu tiên": "Bắt buộc theo quy định pháp lý",
+   "Độ ổn định": "Trung bình (quy chế có thể đổi)",
+   "Chỉ số đo thành công": "0 vi phạm quy chế khi thanh tra; cập nhật quy tắc ≤ 1 ngày",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA2",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-10",
+   "Tên NEED": "Bảo vệ dữ liệu học tập và dữ liệu cá nhân, đúng quyền truy cập",
+   "Phát biểu (vấn đề & mục tiêu)": "Bảng điểm công bố trên bảng tin làm lộ điểm của SV khác; không có nhật ký ai sửa điểm. Dữ liệu SV là dữ liệu cá nhân phải được bảo vệ theo quy định hiện hành.",
+   "Stakeholder": "SH-10, SH-11, SH-08, SH-06",
+   "Origin (nguồn gốc)": "TL-04 (NĐ 13/2023/NĐ-CP); PV-04_PKT; PV-06_CNTT",
+   "Loại nguồn": "Phân tích tài liệu + Phỏng vấn",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Lý do ưu tiên": "Bắt buộc theo quy định, rủi ro pháp lý",
+   "Độ ổn định": "Cao",
+   "Chỉ số đo thành công": "0 sự cố lộ dữ liệu; 100% thao tác sửa điểm có nhật ký",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA1",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-11",
+   "Tên NEED": "Đảm bảo hệ thống chịu tải trong mùa đăng ký",
+   "Phát biểu (vấn đề & mục tiêu)": "Hệ thống cũ sập 3 lần trong 2 đợt đăng ký gần nhất khi ~3.000 SV truy cập đồng thời. Cần phục vụ ổn định ít nhất 5.000 người dùng đồng thời.",
+   "Stakeholder": "SH-10, SH-06, SH-02",
+   "Origin (nguồn gốc)": "PV-06_CNTT (13/01/2027); TL-03 (báo cáo sự cố)",
+   "Loại nguồn": "Phỏng vấn kỹ thuật + Tài liệu",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Lý do ưu tiên": "Sập hệ thống trong mùa đăng ký làm hỏng toàn bộ mục tiêu",
+   "Độ ổn định": "Cao",
+   "Chỉ số đo thành công": "0 lần sập trong mùa đăng ký với 5.000 CCU",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA1",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-12",
+   "Tên NEED": "Tăng tỉ lệ sinh viên đăng ký trực tuyến",
+   "Phát biểu (vấn đề & mục tiêu)": "Ban Giám hiệu đặt mục tiêu tăng tỉ lệ SV đăng ký học phần trực tuyến lên 90% trong 2 năm (hiện chủ yếu nộp phiếu giấy).",
+   "Stakeholder": "SH-01",
+   "Origin (nguồn gốc)": "PV-01_BGH; TL-01 (Kế hoạch chiến lược 2026–2030)",
+   "Loại nguồn": "Phỏng vấn + Tài liệu",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Lý do ưu tiên": "Mục tiêu nghiệp vụ cấp cao của nhà tài trợ",
+   "Độ ổn định": "Cao",
+   "Chỉ số đo thành công": "≥ 90% SV đăng ký trực tuyến sau 2 năm",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA1",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-13",
+   "Tên NEED": "Nhắc sinh viên các mốc thời gian quan trọng",
+   "Phát biểu (vấn đề & mục tiêu)": "8% SV đăng ký trễ hoặc bỏ lỡ hạn nộp học phí, phúc khảo vì không đọc được thông báo trên bảng tin. Cần giảm tỉ lệ này xuống dưới 2%.",
+   "Stakeholder": "SH-06, SH-03",
+   "Origin (nguồn gốc)": "KS-02_SV; FG-02_SV",
+   "Loại nguồn": "Khảo sát + Focus group",
+   "Ưu tiên (MoSCoW)": "Could",
+   "Lý do ưu tiên": "Có lợi nhưng có thể dùng kênh thông báo hiện có trong ngắn hạn",
+   "Độ ổn định": "Cao",
+   "Chỉ số đo thành công": "Tỉ lệ trễ hạn < 2%",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA3",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  },
+  {
+   "NEED ID": "NEED-14",
+   "Tên NEED": "Tổ chức lịch thi không trùng và đủ phòng",
+   "Phát biểu (vấn đề & mục tiêu)": "Lịch thi xếp thủ công, một số SV học lại bị trùng lịch thi giữa hai học phần, phải thi bù. Cần 0% SV bị trùng lịch thi.",
+   "Stakeholder": "SH-08, SH-06",
+   "Origin (nguồn gốc)": "PV-04_PKT; WS-01_Khoa",
+   "Loại nguồn": "Phỏng vấn + Workshop",
+   "Ưu tiên (MoSCoW)": "Could",
+   "Lý do ưu tiên": "Ảnh hưởng nhóm nhỏ SV, có thể xử lý thủ công ở bản đầu",
+   "Độ ổn định": "Trung bình",
+   "Chỉ số đo thành công": "0% SV trùng lịch thi",
+   "Trạng thái": "Đã duyệt (Baselined)",
+   "BA phụ trách": "BA2",
+   "Ngày ghi nhận": "26/01/2027",
+   "Phiên bản": "1.0"
+  }
+ ],
+ "feats": [
+  {
+   "FEAT ID": "FEAT-01",
+   "Tên FEAT": "Đăng ký học phần trực tuyến",
+   "Mô tả": "SV chọn lớp học phần, hệ thống kiểm tra điều kiện (tiên quyết, sĩ số, trùng lịch, giới hạn tín chỉ) và xác nhận ngay; hủy đăng ký, danh sách chờ, duyệt đăng ký đặc biệt.",
+   "Truy vết NEED": "NEED-01, NEED-11, NEED-12",
+   "Stakeholder hưởng lợi": "SV, PĐT",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Performance",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "40",
+   "Rủi ro": "Cao (tải lớn)",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-03 (H), FEAT-11 (H), FEAT-14 (H), FEAT-12 (S)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA1"
+  },
+  {
+   "FEAT ID": "FEAT-02",
+   "Tên FEAT": "Xếp thời khóa biểu tự động",
+   "Mô tả": "Thiết lập ràng buộc (phòng, ca, lịch bận GV), chạy thuật toán xếp TKB, điều chỉnh thủ công và công bố.",
+   "Truy vết NEED": "NEED-02",
+   "Stakeholder hưởng lợi": "PĐT, Khoa, GV",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Performance",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "35",
+   "Rủi ro": "Cao (thuật toán)",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-14 (H), FEAT-03 (H)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA2"
+  },
+  {
+   "FEAT ID": "FEAT-03",
+   "Tên FEAT": "Quản lý chương trình đào tạo và danh mục học phần",
+   "Mô tả": "Quản lý CTĐT theo ngành/khóa, học phần, tín chỉ, điều kiện tiên quyết; SV tra cứu CTĐT.",
+   "Truy vết NEED": "NEED-03, NEED-09, NEED-01",
+   "Stakeholder hưởng lợi": "PĐT, Khoa, SV",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Basic",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "15",
+   "Rủi ro": "Thấp",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-10 (S)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA2"
+  },
+  {
+   "FEAT ID": "FEAT-04",
+   "Tên FEAT": "Theo dõi tiến độ học tập",
+   "Mô tả": "SV và CVHT xem tiến độ tích lũy so với CTĐT, các học phần còn thiếu, cảnh báo nguy cơ chậm tốt nghiệp.",
+   "Truy vết NEED": "NEED-03",
+   "Stakeholder hưởng lợi": "SV, CVHT",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Phân loại Kano": "Performance",
+   "Bản phát hành": "R2",
+   "Effort (ngày công)": "12",
+   "Rủi ro": "Trung bình",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-03 (H), FEAT-05 (H)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA3"
+  },
+  {
+   "FEAT ID": "FEAT-05",
+   "Tên FEAT": "Quản lý điểm",
+   "Mô tả": "GV nhập điểm trực tuyến, khoa duyệt, Phòng Khảo thí công bố; SV xem điểm, gửi phúc khảo; lưu nhật ký mọi thay đổi.",
+   "Truy vết NEED": "NEED-04, NEED-10",
+   "Stakeholder hưởng lợi": "GV, Khoa, PKT, SV",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Performance",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "25",
+   "Rủi ro": "Trung bình",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-11 (H), FEAT-01 (D)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA2"
+  },
+  {
+   "FEAT ID": "FEAT-06",
+   "Tên FEAT": "Cổng thông tin cá nhân",
+   "Mô tả": "SV/GV xem TKB, lịch dạy, lịch thi, danh sách lớp, kết quả đăng ký; GV điểm danh theo buổi học.",
+   "Truy vết NEED": "NEED-05, NEED-12",
+   "Stakeholder hưởng lợi": "SV, GV",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Basic",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "12",
+   "Rủi ro": "Thấp",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-02 (D), FEAT-11 (H)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA3"
+  },
+  {
+   "FEAT ID": "FEAT-07",
+   "Tên FEAT": "Cảnh báo học vụ sớm",
+   "Mô tả": "Tự động xét theo quy tắc cấu hình được vào giữa kỳ và cuối kỳ; gửi cảnh báo cho SV và CVHT; ghi nhận tư vấn; trình duyệt quyết định học vụ.",
+   "Truy vết NEED": "NEED-06",
+   "Stakeholder hưởng lợi": "SV, CVHT, PĐT",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Phân loại Kano": "Delighter",
+   "Bản phát hành": "R2",
+   "Effort (ngày công)": "18",
+   "Rủi ro": "Trung bình",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-05 (H), FEAT-10 (H), FEAT-12 (S)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA2"
+  },
+  {
+   "FEAT ID": "FEAT-08",
+   "Tên FEAT": "Báo cáo và thống kê đào tạo",
+   "Mô tả": "Dashboard cho BGH, khoa theo bộ chỉ số: tỉ lệ SV đăng ký trực tuyến, số lớp mở/hủy, tỉ lệ SV bị cảnh báo học vụ, tiến độ nộp điểm, tỉ lệ thu học phí; xuất báo cáo theo mẫu.",
+   "Truy vết NEED": "NEED-07",
+   "Stakeholder hưởng lợi": "BGH, Khoa, PĐT",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Phân loại Kano": "Performance",
+   "Bản phát hành": "R2",
+   "Effort (ngày công)": "15",
+   "Rủi ro": "Thấp",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-01, FEAT-05 (D)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA1"
+  },
+  {
+   "FEAT ID": "FEAT-09",
+   "Tên FEAT": "Liên thông học phí",
+   "Mô tả": "Tính học phí tự động theo đăng ký, thanh toán trực tuyến, đối soát với ngân hàng, quản lý công nợ.",
+   "Truy vết NEED": "NEED-08",
+   "Stakeholder hưởng lợi": "SV, Phòng KH–TC",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Phân loại Kano": "Performance",
+   "Bản phát hành": "R2",
+   "Effort (ngày công)": "20",
+   "Rủi ro": "Cao (tích hợp ngân hàng)",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-01 (H)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA3"
+  },
+  {
+   "FEAT ID": "FEAT-10",
+   "Tên FEAT": "Cấu hình quy chế đào tạo",
+   "Mô tả": "Quản trị nghiệp vụ cấu hình tham số quy chế (giới hạn tín chỉ, quy tắc tiên quyết, ngưỡng cảnh báo) không cần sửa mã nguồn.",
+   "Truy vết NEED": "NEED-09",
+   "Stakeholder hưởng lợi": "PĐT",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Basic",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "10",
+   "Rủi ro": "Trung bình",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "—",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA2"
+  },
+  {
+   "FEAT ID": "FEAT-11",
+   "Tên FEAT": "Xác thực và phân quyền",
+   "Mô tả": "Đăng nhập qua SSO của trường, phân quyền theo vai trò, khóa phiên, nhật ký truy cập.",
+   "Truy vết NEED": "NEED-10",
+   "Stakeholder hưởng lợi": "Tất cả người dùng, CNTT",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Basic",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "10",
+   "Rủi ro": "Thấp",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "—",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA1"
+  },
+  {
+   "FEAT ID": "FEAT-12",
+   "Tên FEAT": "Thông báo đa kênh",
+   "Mô tả": "Gửi thông báo qua email, thông báo trong ứng dụng; SV chọn kênh nhận; nhắc mốc thời gian.",
+   "Truy vết NEED": "NEED-13, NEED-01, NEED-06",
+   "Stakeholder hưởng lợi": "SV, GV, PĐT",
+   "Ưu tiên (MoSCoW)": "Should",
+   "Phân loại Kano": "Performance",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "8",
+   "Rủi ro": "Thấp",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-11 (H)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA3"
+  },
+  {
+   "FEAT ID": "FEAT-13",
+   "Tên FEAT": "Quản lý lịch thi",
+   "Mô tả": "Xếp lịch thi tránh trùng cho SV, phân phòng thi, công bố lịch thi cá nhân.",
+   "Truy vết NEED": "NEED-14",
+   "Stakeholder hưởng lợi": "PKT, SV",
+   "Ưu tiên (MoSCoW)": "Could",
+   "Phân loại Kano": "Basic",
+   "Bản phát hành": "R3",
+   "Effort (ngày công)": "15",
+   "Rủi ro": "Trung bình",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-01 (D), FEAT-02 (S)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA2"
+  },
+  {
+   "FEAT ID": "FEAT-14",
+   "Tên FEAT": "Mở lớp học phần và quản lý đợt đăng ký",
+   "Mô tả": "Lập kế hoạch mở lớp theo CTĐT, phân công GV, duyệt kế hoạch, thiết lập thời gian các đợt đăng ký, khóa sổ học kỳ.",
+   "Truy vết NEED": "NEED-01, NEED-02",
+   "Stakeholder hưởng lợi": "PĐT, Khoa, BGH",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Basic",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "15",
+   "Rủi ro": "Thấp",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-03 (H)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA1"
+  },
+  {
+   "FEAT ID": "FEAT-15",
+   "Tên FEAT": "Quản lý người dùng và hồ sơ",
+   "Mô tả": "Quản trị tài khoản, đồng bộ hồ sơ SV/GV từ hệ thống nhân sự và tuyển sinh.",
+   "Truy vết NEED": "NEED-10",
+   "Stakeholder hưởng lợi": "CNTT",
+   "Ưu tiên (MoSCoW)": "Must",
+   "Phân loại Kano": "Basic",
+   "Bản phát hành": "R1",
+   "Effort (ngày công)": "8",
+   "Rủi ro": "Thấp",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-11 (H)",
+   "Trạng thái": "Đã phân tích",
+   "BA phụ trách": "BA1"
+  },
+  {
+   "FEAT ID": "FEAT-16",
+   "Tên FEAT": "Gợi ý lộ trình môn học bằng AI",
+   "Mô tả": "Gợi ý các học phần nên đăng ký dựa trên tiến độ, kết quả học tập.",
+   "Truy vết NEED": "NEED-03",
+   "Stakeholder hưởng lợi": "SV",
+   "Ưu tiên (MoSCoW)": "Won't (R1–R2)",
+   "Phân loại Kano": "Delighter",
+   "Bản phát hành": "Sau R3",
+   "Effort (ngày công)": "25",
+   "Rủi ro": "Cao (chất lượng gợi ý)",
+   "Phụ thuộc (H=cứng, S=mềm, D=dữ liệu)": "FEAT-04 (H)",
+   "Trạng thái": "Hoãn",
+   "BA phụ trách": "BA3"
+  }
+ ],
+ "ucs": [
+  {
+   "UC ID": "UC-DK-01",
+   "Tên UC": "Đăng ký học phần",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "Hệ thống Email",
+   "FEAT": "FEAT-01",
+   "Mô tả ngắn": "SV chọn lớp học phần; hệ thống kiểm tra điều kiện và xác nhận đăng ký.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Fully-dressed",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DK-02",
+   "Tên UC": "Hủy đăng ký học phần",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "Hệ thống Email",
+   "FEAT": "FEAT-01",
+   "Mô tả ngắn": "SV hủy lớp đã đăng ký trong thời gian cho phép.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DK-03",
+   "Tên UC": "Xem kết quả và lịch sử đăng ký",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-01",
+   "Mô tả ngắn": "SV xem các học phần đã đăng ký ở học kỳ hiện tại và trước.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DK-04",
+   "Tên UC": "Đăng ký vào danh sách chờ",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "Hệ thống Email",
+   "FEAT": "FEAT-01",
+   "Mô tả ngắn": "Khi lớp hết chỗ, SV vào danh sách chờ và được tự động ghi danh khi có chỗ.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DK-05",
+   "Tên UC": "Xét duyệt đăng ký đặc biệt",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-01",
+   "Mô tả ngắn": "Duyệt các trường hợp học vượt tín chỉ, học lại ngoài quy định.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-MO-01",
+   "Tên UC": "Lập kế hoạch mở lớp học phần",
+   "Actor chính": "Trưởng khoa",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-14",
+   "Mô tả ngắn": "Khoa nhập dự kiến học phần mở và phân công GV.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-MO-02",
+   "Tên UC": "Duyệt kế hoạch mở lớp",
+   "Actor chính": "Ban Giám hiệu",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-14",
+   "Mô tả ngắn": "BGH phê duyệt trực tuyến kế hoạch mở lớp do PĐT trình.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-MO-03",
+   "Tên UC": "Thiết lập đợt đăng ký",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-14",
+   "Mô tả ngắn": "Thiết lập thời gian mở/đóng, đối tượng của từng đợt đăng ký.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-MO-04",
+   "Tên UC": "Hủy hoặc gộp lớp không đủ sĩ số",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "Hệ thống Email",
+   "FEAT": "FEAT-14",
+   "Mô tả ngắn": "Xử lý lớp dưới sĩ số tối thiểu và thông báo SV liên quan.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-MO-05",
+   "Tên UC": "Khóa sổ học kỳ",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-14",
+   "Mô tả ngắn": "Khóa dữ liệu học kỳ khi đã đủ bảng điểm, lưu trữ hồ sơ số (bổ sung sau rà soát, GAP-03).",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TKB-01",
+   "Tên UC": "Thiết lập ràng buộc xếp TKB",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-02",
+   "Mô tả ngắn": "Khai báo phòng, ca học, quy tắc xếp lịch.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TKB-02",
+   "Tên UC": "Cập nhật lịch bận giảng viên",
+   "Actor chính": "Giảng viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-02",
+   "Mô tả ngắn": "GV khai báo khung giờ không thể dạy.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TKB-03",
+   "Tên UC": "Xếp TKB tự động",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-02",
+   "Mô tả ngắn": "Chạy thuật toán xếp TKB và xem kết quả, danh sách lớp chưa xếp được.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Fully-dressed",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TKB-04",
+   "Tên UC": "Điều chỉnh và công bố TKB",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "Hệ thống Email",
+   "FEAT": "FEAT-02",
+   "Mô tả ngắn": "Điều chỉnh thủ công có kiểm tra xung đột, công bố TKB.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TKB-05",
+   "Tên UC": "Rà soát TKB nháp của khoa",
+   "Actor chính": "Trưởng khoa",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-02",
+   "Mô tả ngắn": "Khoa xem TKB nháp các lớp của khoa, đồng ý hoặc gửi yêu cầu điều chỉnh (bổ sung sau rà soát, GAP-11).",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-CTDT-01",
+   "Tên UC": "Quản lý chương trình đào tạo",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-03",
+   "Mô tả ngắn": "Thêm/sửa CTĐT theo ngành, khóa.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-CTDT-02",
+   "Tên UC": "Quản lý danh mục học phần",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-03",
+   "Mô tả ngắn": "Quản lý học phần, tín chỉ, điều kiện tiên quyết.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-CTDT-03",
+   "Tên UC": "Xem chương trình đào tạo",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-03",
+   "Mô tả ngắn": "SV xem CTĐT của ngành dạng cây.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TD-01",
+   "Tên UC": "Xem tiến độ học tập",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-04",
+   "Mô tả ngắn": "SV xem tín chỉ tích lũy, học phần còn thiếu so với CTĐT.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TD-02",
+   "Tên UC": "Theo dõi tiến độ lớp cố vấn",
+   "Actor chính": "Cố vấn học tập",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-04",
+   "Mô tả ngắn": "CVHT xem tiến độ của SV trong lớp phụ trách.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DIEM-01",
+   "Tên UC": "Nhập điểm học phần",
+   "Actor chính": "Giảng viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-05",
+   "Mô tả ngắn": "GV nhập hoặc import điểm theo mẫu chuẩn, nộp bảng điểm.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Fully-dressed",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DIEM-02",
+   "Tên UC": "Duyệt bảng điểm",
+   "Actor chính": "Trưởng bộ môn",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-05",
+   "Mô tả ngắn": "Trưởng BM duyệt hoặc trả lại bảng điểm.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DIEM-03",
+   "Tên UC": "Công bố điểm",
+   "Actor chính": "Chuyên viên Khảo thí",
+   "Actor phụ": "Hệ thống Email",
+   "FEAT": "FEAT-05",
+   "Mô tả ngắn": "Kiểm tra và công bố điểm, hệ thống tính GPA.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DIEM-04",
+   "Tên UC": "Xem điểm",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-05",
+   "Mô tả ngắn": "SV xem điểm học phần và GPA của mình.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-DIEM-05",
+   "Tên UC": "Phúc khảo điểm",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "Chuyên viên Khảo thí",
+   "FEAT": "FEAT-05",
+   "Mô tả ngắn": "SV gửi yêu cầu phúc khảo; PKT xử lý và cập nhật có nhật ký.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TC-01",
+   "Tên UC": "Xem thời khóa biểu cá nhân",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-06",
+   "Mô tả ngắn": "SV xem TKB theo tuần, học kỳ.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TC-04",
+   "Tên UC": "Xem lịch giảng dạy",
+   "Actor chính": "Giảng viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-06",
+   "Mô tả ngắn": "GV xem lịch dạy theo tuần, học kỳ (tách từ UC-TC-01 sau rà soát, GAP-08).",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TC-03",
+   "Tên UC": "Điểm danh lớp học phần",
+   "Actor chính": "Giảng viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-06",
+   "Mô tả ngắn": "GV điểm danh SV theo buổi học trên TMS (bổ sung sau rà soát, GAP-02).",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TC-02",
+   "Tên UC": "Xem danh sách lớp",
+   "Actor chính": "Giảng viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-06",
+   "Mô tả ngắn": "GV xem và xuất danh sách SV lớp mình dạy.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-CB-01",
+   "Tên UC": "Xét cảnh báo và xử lý học vụ",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-07",
+   "Mô tả ngắn": "Hệ thống áp quy tắc cảnh báo theo lịch (trigger thời gian) vào giữa kỳ và cuối kỳ; chuyên viên rà soát danh sách và lập dự thảo quyết định (actor đã chỉnh sau rà soát, GAP-07).",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-CB-02",
+   "Tên UC": "Xem cảnh báo và đặt lịch tư vấn",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "Cố vấn học tập",
+   "FEAT": "FEAT-07",
+   "Mô tả ngắn": "SV xem cảnh báo, đặt lịch tư vấn với CVHT.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-CB-03",
+   "Tên UC": "Ghi nhận tư vấn học tập",
+   "Actor chính": "Cố vấn học tập",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-07",
+   "Mô tả ngắn": "CVHT ghi nhận nội dung tư vấn và kế hoạch học tập.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-CB-04",
+   "Tên UC": "Phê duyệt quyết định xử lý học vụ",
+   "Actor chính": "Ban Giám hiệu",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-07",
+   "Mô tả ngắn": "BGH duyệt danh sách xử lý học vụ do PĐT trình.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-BC-01",
+   "Tên UC": "Xem dashboard đào tạo",
+   "Actor chính": "Ban Giám hiệu / Trưởng khoa",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-08",
+   "Mô tả ngắn": "Xem các chỉ số đào tạo cập nhật hằng ngày.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-BC-02",
+   "Tên UC": "Xuất báo cáo theo mẫu",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-08",
+   "Mô tả ngắn": "Xuất báo cáo Excel/PDF theo mẫu định kỳ.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-HP-01",
+   "Tên UC": "Xem học phí và công nợ",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-09",
+   "Mô tả ngắn": "SV xem học phí phải nộp, đã nộp, còn nợ.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-HP-02",
+   "Tên UC": "Thanh toán học phí trực tuyến",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "Cổng thanh toán ngân hàng",
+   "FEAT": "FEAT-09",
+   "Mô tả ngắn": "SV thanh toán qua cổng thanh toán.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Fully-dressed",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-HP-03",
+   "Tên UC": "Đối soát học phí",
+   "Actor chính": "Kế toán Phòng KH–TC",
+   "Actor phụ": "Hệ thống ngân hàng",
+   "FEAT": "FEAT-09",
+   "Mô tả ngắn": "Đối soát tự động và xử lý giao dịch chênh lệch.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-QC-01",
+   "Tên UC": "Cấu hình tham số quy chế",
+   "Actor chính": "Chuyên viên PĐT (quản trị nghiệp vụ)",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-10",
+   "Mô tả ngắn": "Cấu hình giới hạn tín chỉ, quy tắc tiên quyết, ngưỡng cảnh báo.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-XT-01",
+   "Tên UC": "Đăng nhập",
+   "Actor chính": "Người dùng (SV, GV, cán bộ)",
+   "Actor phụ": "Hệ thống SSO của trường",
+   "FEAT": "FEAT-11",
+   "Mô tả ngắn": "Đăng nhập qua SSO, nhận quyền theo vai trò.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-XT-02",
+   "Tên UC": "Phân quyền theo vai trò",
+   "Actor chính": "Quản trị hệ thống",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-11",
+   "Mô tả ngắn": "Gán vai trò, quyền cho người dùng.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TB-01",
+   "Tên UC": "Gửi thông báo",
+   "Actor chính": "Chuyên viên PĐT",
+   "Actor phụ": "Hệ thống Email",
+   "FEAT": "FEAT-12",
+   "Mô tả ngắn": "Soạn và gửi thông báo theo nhóm đối tượng.",
+   "Ưu tiên": "Should",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-TB-02",
+   "Tên UC": "Cấu hình kênh nhận thông báo",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-12",
+   "Mô tả ngắn": "SV chọn kênh và loại thông báo muốn nhận.",
+   "Ưu tiên": "Could",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-THI-01",
+   "Tên UC": "Xếp lịch thi",
+   "Actor chính": "Chuyên viên Khảo thí",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-13",
+   "Mô tả ngắn": "Xếp lịch thi tránh trùng cho SV, phân phòng thi.",
+   "Ưu tiên": "Could",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-THI-02",
+   "Tên UC": "Xem lịch thi cá nhân",
+   "Actor chính": "Sinh viên",
+   "Actor phụ": "—",
+   "FEAT": "FEAT-13",
+   "Mô tả ngắn": "SV xem lịch thi, phòng thi của mình.",
+   "Ưu tiên": "Could",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  },
+  {
+   "UC ID": "UC-ND-01",
+   "Tên UC": "Quản lý tài khoản người dùng",
+   "Actor chính": "Quản trị hệ thống",
+   "Actor phụ": "Hệ thống nhân sự, tuyển sinh",
+   "FEAT": "FEAT-15",
+   "Mô tả ngắn": "Tạo, khóa tài khoản; đồng bộ hồ sơ.",
+   "Ưu tiên": "Must",
+   "Mức đặc tả": "Summary",
+   "Trạng thái": "Đã phân tích"
+  }
+ ],
+ "supls": [
+  {
+   "SUPL ID": "SUPL-F-01",
+   "Loại FURPS+": "Functionality (độ chính xác)",
+   "Mô tả": "Hệ thống kiểm tra chính xác 100% điều kiện tiên quyết, trùng lịch, sĩ số và giới hạn tín chỉ khi đăng ký.",
+   "FEAT liên quan": "FEAT-01, FEAT-03",
+   "NEED liên quan": "NEED-01, NEED-09",
+   "Cách kiểm chứng": "Bộ test 200 tình huống quy chế, 0 sai",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-F-02",
+   "Loại FURPS+": "Functionality (bảo mật)",
+   "Mô tả": "Truyền dữ liệu qua HTTPS (TLS 1.2 trở lên); mật khẩu cục bộ (nếu có) được băm; không có lỗ hổng mức cao theo OWASP Top 10 trước khi phát hành.",
+   "FEAT liên quan": "FEAT-11, FEAT-15",
+   "NEED liên quan": "NEED-10",
+   "Cách kiểm chứng": "Kết quả quét bảo mật, pentest",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-F-03",
+   "Loại FURPS+": "Functionality (kiểm toán)",
+   "Mô tả": "Mọi thao tác tạo/sửa/xóa điểm và quyết định học vụ được ghi nhật ký (ai, khi nào, giá trị cũ/mới), lưu tối thiểu 5 năm.",
+   "FEAT liên quan": "FEAT-05, FEAT-07",
+   "NEED liên quan": "NEED-10, NEED-04",
+   "Cách kiểm chứng": "Kiểm tra nhật ký sau test sửa điểm",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-F-05",
+   "Loại FURPS+": "Functionality (toàn vẹn dữ liệu)",
+   "Mô tả": "Sĩ số lớp không bao giờ vượt giới hạn, kể cả khi nhiều SV đăng ký đồng thời chỗ cuối cùng (bổ sung sau rà soát, GAP-04).",
+   "FEAT liên quan": "FEAT-01",
+   "NEED liên quan": "NEED-01, NEED-11",
+   "Cách kiểm chứng": "Load test tranh chấp: 500 SV cùng đăng ký lớp còn 1 chỗ, đúng 1 SV thành công",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-F-04",
+   "Loại FURPS+": "Functionality (phân quyền dữ liệu)",
+   "Mô tả": "SV chỉ xem được điểm, học phí của chính mình; GV chỉ xem lớp mình dạy.",
+   "FEAT liên quan": "FEAT-05, FEAT-06, FEAT-09, FEAT-11",
+   "NEED liên quan": "NEED-10",
+   "Cách kiểm chứng": "Test phân quyền theo vai trò",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-U-01",
+   "Loại FURPS+": "Usability",
+   "Mô tả": "SV năm nhất hoàn thành đăng ký học phần trong ≤ 5 phút mà không cần hướng dẫn.",
+   "FEAT liên quan": "FEAT-01",
+   "NEED liên quan": "NEED-01, NEED-12",
+   "Cách kiểm chứng": "Usability test 10 SV năm nhất, ≥ 9/10 đạt",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-U-02",
+   "Loại FURPS+": "Usability",
+   "Mô tả": "Giao diện hiển thị tốt trên điện thoại (màn hình từ 360px) cho các chức năng của SV và GV.",
+   "FEAT liên quan": "FEAT-01, FEAT-04, FEAT-05, FEAT-06",
+   "NEED liên quan": "NEED-05, NEED-12",
+   "Cách kiểm chứng": "Kiểm thử trên 3 kích thước màn hình",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-U-03",
+   "Loại FURPS+": "Usability",
+   "Mô tả": "Giao diện tiếng Việt, thuật ngữ thống nhất theo glossary; đạt WCAG 2.1 mức AA với trang của SV.",
+   "FEAT liên quan": "Tất cả FEAT",
+   "NEED liên quan": "NEED-05",
+   "Cách kiểm chứng": "Công cụ kiểm tra accessibility",
+   "Ưu tiên": "Should"
+  },
+  {
+   "SUPL ID": "SUPL-R-01",
+   "Loại FURPS+": "Reliability",
+   "Mô tả": "Uptime ≥ 99,5% trong giờ hành chính; ≥ 99,9% trong tuần đăng ký học phần.",
+   "FEAT liên quan": "FEAT-01, FEAT-06, Tất cả FEAT",
+   "NEED liên quan": "NEED-11",
+   "Cách kiểm chứng": "Giám sát uptime",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-R-02",
+   "Loại FURPS+": "Reliability",
+   "Mô tả": "Sao lưu dữ liệu hằng ngày; mất dữ liệu tối đa 15 phút (RPO), khôi phục trong ≤ 30 phút (RTO); đăng ký đã xác nhận không bị mất khi có sự cố.",
+   "FEAT liên quan": "FEAT-01, FEAT-05, FEAT-09",
+   "NEED liên quan": "NEED-11, NEED-10",
+   "Cách kiểm chứng": "Diễn tập khôi phục mỗi học kỳ",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-P-01",
+   "Loại FURPS+": "Performance",
+   "Mô tả": "Thời gian phản hồi ≤ 2 giây cho 95% yêu cầu với 5.000 người dùng đồng thời.",
+   "FEAT liên quan": "FEAT-01, FEAT-06",
+   "NEED liên quan": "NEED-11",
+   "Cách kiểm chứng": "Load test 5.000 CCU",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-P-02",
+   "Loại FURPS+": "Performance",
+   "Mô tả": "Xử lý ≥ 1.000 giao dịch đăng ký mỗi phút.",
+   "FEAT liên quan": "FEAT-01",
+   "NEED liên quan": "NEED-11, NEED-01",
+   "Cách kiểm chứng": "Load test",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-P-03",
+   "Loại FURPS+": "Performance",
+   "Mô tả": "Xếp TKB cho tối đa 2.000 lớp học phần trong ≤ 30 phút.",
+   "FEAT liên quan": "FEAT-02",
+   "NEED liên quan": "NEED-02",
+   "Cách kiểm chứng": "Đo với dữ liệu học kỳ thật",
+   "Ưu tiên": "Should"
+  },
+  {
+   "SUPL ID": "SUPL-P-04",
+   "Loại FURPS+": "Performance",
+   "Mô tả": "Dashboard tải trong ≤ 5 giây, số liệu cập nhật ít nhất mỗi ngày.",
+   "FEAT liên quan": "FEAT-08",
+   "NEED liên quan": "NEED-07",
+   "Cách kiểm chứng": "Đo thời gian tải",
+   "Ưu tiên": "Should"
+  },
+  {
+   "SUPL ID": "SUPL-P-05",
+   "Loại FURPS+": "Performance",
+   "Mô tả": "Kết quả thanh toán học phí được xác nhận trên TMS trong ≤ 10 giây sau khi cổng thanh toán trả kết quả (bổ sung sau rà soát, GAP-05).",
+   "FEAT liên quan": "FEAT-09",
+   "NEED liên quan": "NEED-08",
+   "Cách kiểm chứng": "Test tích hợp sandbox, đo thời gian",
+   "Ưu tiên": "Should"
+  },
+  {
+   "SUPL ID": "SUPL-S-01",
+   "Loại FURPS+": "Supportability",
+   "Mô tả": "Tham số quy chế (giới hạn tín chỉ, tiên quyết, ngưỡng cảnh báo) thay đổi qua màn hình quản trị, không cần sửa mã nguồn hay triển khai lại.",
+   "FEAT liên quan": "FEAT-10, FEAT-01, FEAT-07",
+   "NEED liên quan": "NEED-09",
+   "Cách kiểm chứng": "Demo đổi tham số, áp dụng ngay",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-S-02",
+   "Loại FURPS+": "Supportability",
+   "Mô tả": "Có log tập trung và giám sát cảnh báo; thời gian xác định nguyên nhân sự cố mức cao ≤ 1 giờ.",
+   "FEAT liên quan": "Tất cả FEAT",
+   "NEED liên quan": "NEED-11",
+   "Cách kiểm chứng": "Diễn tập sự cố",
+   "Ưu tiên": "Should"
+  },
+  {
+   "SUPL ID": "SUPL-D-01",
+   "Loại FURPS+": "Design constraint",
+   "Mô tả": "Cơ sở dữ liệu PostgreSQL; backend cung cấp RESTful API.",
+   "FEAT liên quan": "Tất cả FEAT",
+   "NEED liên quan": "NEED-11",
+   "Cách kiểm chứng": "Review kiến trúc",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-IM-01",
+   "Loại FURPS+": "Implementation",
+   "Mô tả": "Mã nguồn quản lý bằng Git; unit test coverage ≥ 80% cho module đăng ký và điểm; bắt buộc load test trước mỗi đợt đăng ký.",
+   "FEAT liên quan": "FEAT-01, FEAT-05",
+   "NEED liên quan": "NEED-11, NEED-04",
+   "Cách kiểm chứng": "Báo cáo CI",
+   "Ưu tiên": "Should"
+  },
+  {
+   "SUPL ID": "SUPL-I-01",
+   "Loại FURPS+": "Interface",
+   "Mô tả": "Tích hợp cổng thanh toán của ngân hàng đối tác qua API; nhận sao kê điện tử để đối soát.",
+   "FEAT liên quan": "FEAT-09",
+   "NEED liên quan": "NEED-08",
+   "Cách kiểm chứng": "Test tích hợp sandbox ngân hàng",
+   "Ưu tiên": "Should"
+  },
+  {
+   "SUPL ID": "SUPL-I-02",
+   "Loại FURPS+": "Interface",
+   "Mô tả": "Gửi email qua máy chủ SMTP của trường; thông báo trong ứng dụng.",
+   "FEAT liên quan": "FEAT-12, FEAT-01, FEAT-05",
+   "NEED liên quan": "NEED-13",
+   "Cách kiểm chứng": "Test gửi thử",
+   "Ưu tiên": "Should"
+  },
+  {
+   "SUPL ID": "SUPL-I-03",
+   "Loại FURPS+": "Interface",
+   "Mô tả": "Đăng nhập qua SSO của trường; đồng bộ hồ sơ từ hệ thống nhân sự và tuyển sinh.",
+   "FEAT liên quan": "FEAT-11, FEAT-15",
+   "NEED liên quan": "NEED-10",
+   "Cách kiểm chứng": "Test tích hợp SSO",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-I-04",
+   "Loại FURPS+": "Interface",
+   "Mô tả": "Xuất bảng điểm, danh sách lớp, báo cáo ra Excel và PDF; import điểm từ mẫu Excel chuẩn.",
+   "FEAT liên quan": "FEAT-05, FEAT-06, FEAT-08",
+   "NEED liên quan": "NEED-04, NEED-07",
+   "Cách kiểm chứng": "Test import/export",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-PH-01",
+   "Loại FURPS+": "Physical",
+   "Mô tả": "Máy chủ và dữ liệu đặt tại trung tâm dữ liệu trong nước (của trường), theo quy định về bảo vệ dữ liệu cá nhân.",
+   "FEAT liên quan": "Tất cả FEAT",
+   "NEED liên quan": "NEED-10",
+   "Cách kiểm chứng": "Hồ sơ hạ tầng",
+   "Ưu tiên": "Must"
+  },
+  {
+   "SUPL ID": "SUPL-L-01",
+   "Loại FURPS+": "Pháp lý (+)",
+   "Mô tả": "Quy tắc đào tạo tuân thủ Quy chế đào tạo trình độ đại học (Thông tư 08/2021/TT-BGDĐT) và quy chế của trường.",
+   "FEAT liên quan": "FEAT-01, FEAT-03, FEAT-07, FEAT-10",
+   "NEED liên quan": "NEED-09",
+   "Cách kiểm chứng": "Phòng Pháp chế xác nhận",
+   "Ưu tiên": "Must"
+  }
+ ],
+ "bpmn_uc": [
+  {
+   "Quy trình (file .bpmn)": "SAU_00_TongThe",
+   "Mã hoạt động": "T1",
+   "Hoạt động": "Giảng dạy theo TKB, điểm danh trên TMS",
+   "Người thực hiện": "Giảng viên",
+   "UC hỗ trợ": "UC-TC-03"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_00_TongThe",
+   "Mã hoạt động": "T2",
+   "Hoạt động": "Cập nhật dashboard & báo cáo thời gian thực",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-BC-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_00_TongThe",
+   "Mã hoạt động": "T3",
+   "Hoạt động": "Khóa sổ & lưu trữ hồ sơ số học kỳ",
+   "Người thực hiện": "Phòng Đào tạo",
+   "UC hỗ trợ": "UC-MO-05"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_00_TongThe",
+   "Mã hoạt động": "T4",
+   "Hoạt động": "Theo dõi chỉ số đào tạo, ra quyết định",
+   "Người thực hiện": "Ban Giám hiệu",
+   "UC hỗ trợ": "UC-BC-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_01_LapKeHoach_MoLop",
+   "Mã hoạt động": "T1",
+   "Hoạt động": "Mở đợt lập kế hoạch, gửi thông báo cho các khoa",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-MO-01, UC-TB-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_01_LapKeHoach_MoLop",
+   "Mã hoạt động": "T2",
+   "Hoạt động": "Nhập dự kiến học phần & phân công GV trên TMS",
+   "Người thực hiện": "Khoa / Bộ môn",
+   "UC hỗ trợ": "UC-MO-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_01_LapKeHoach_MoLop",
+   "Mã hoạt động": "T3",
+   "Hoạt động": "Kiểm tra tự động: CTĐT, định mức GV, trùng lặp",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-MO-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_01_LapKeHoach_MoLop",
+   "Mã hoạt động": "T4",
+   "Hoạt động": "Rà soát tổng hợp & trình duyệt",
+   "Người thực hiện": "Phòng Đào tạo",
+   "UC hỗ trợ": "UC-MO-02"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_01_LapKeHoach_MoLop",
+   "Mã hoạt động": "T5",
+   "Hoạt động": "Phê duyệt trực tuyến",
+   "Người thực hiện": "Ban Giám hiệu",
+   "UC hỗ trợ": "UC-MO-02"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_01_LapKeHoach_MoLop",
+   "Mã hoạt động": "T6",
+   "Hoạt động": "Tạo lớp học phần, cập nhật danh mục",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-MO-02"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_02_XepTKB",
+   "Mã hoạt động": "T1",
+   "Hoạt động": "Thiết lập ràng buộc xếp TKB (phòng, ca, quy tắc)",
+   "Người thực hiện": "Phòng Đào tạo",
+   "UC hỗ trợ": "UC-TKB-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_02_XepTKB",
+   "Mã hoạt động": "T2",
+   "Hoạt động": "Cập nhật lịch bận trên TMS",
+   "Người thực hiện": "Giảng viên",
+   "UC hỗ trợ": "UC-TKB-02"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_02_XepTKB",
+   "Mã hoạt động": "T3",
+   "Hoạt động": "Chạy thuật toán xếp TKB tự động",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-TKB-03"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_02_XepTKB",
+   "Mã hoạt động": "T4",
+   "Hoạt động": "Điều chỉnh thủ công các lớp chưa xếp",
+   "Người thực hiện": "Phòng Đào tạo",
+   "UC hỗ trợ": "UC-TKB-04"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_02_XepTKB",
+   "Mã hoạt động": "T5",
+   "Hoạt động": "Kiểm tra xung đột phòng/GV/SV",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-TKB-04"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_02_XepTKB",
+   "Mã hoạt động": "T6",
+   "Hoạt động": "Rà soát TKB nháp của khoa",
+   "Người thực hiện": "Khoa / Bộ môn",
+   "UC hỗ trợ": "UC-TKB-05"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_02_XepTKB",
+   "Mã hoạt động": "T7",
+   "Hoạt động": "Công bố TKB",
+   "Người thực hiện": "Phòng Đào tạo",
+   "UC hỗ trợ": "UC-TKB-04"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_02_XepTKB",
+   "Mã hoạt động": "T8",
+   "Hoạt động": "Đồng bộ TKB tới cổng SV/GV, gửi thông báo",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-TKB-04, UC-TC-01, UC-TC-04"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T1",
+   "Hoạt động": "Mở đợt đăng ký, gửi thông báo",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-MO-03, UC-TB-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T2",
+   "Hoạt động": "Đăng nhập, chọn lớp học phần",
+   "Người thực hiện": "Sinh viên",
+   "UC hỗ trợ": "UC-DK-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T3",
+   "Hoạt động": "Kiểm tra tự động: tiên quyết, sĩ số, trùng lịch, tín chỉ",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-DK-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T4",
+   "Hoạt động": "Hiển thị lý do, gợi ý lớp thay thế",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-DK-01, UC-DK-04"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T5",
+   "Hoạt động": "Xét duyệt đăng ký đặc biệt (học vượt, học lại)",
+   "Người thực hiện": "Phòng Đào tạo",
+   "UC hỗ trợ": "UC-DK-05"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T6",
+   "Hoạt động": "Ghi nhận đăng ký, cập nhật sĩ số, gửi xác nhận",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-DK-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T7",
+   "Hoạt động": "Tính học phí tự động",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-HP-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T8",
+   "Hoạt động": "Thanh toán trực tuyến",
+   "Người thực hiện": "Sinh viên",
+   "UC hỗ trợ": "UC-HP-02"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T9",
+   "Hoạt động": "Ghi công nợ, nhắc hạn nộp",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-HP-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T10",
+   "Hoạt động": "Đối soát tự động với ngân hàng",
+   "Người thực hiện": "Phòng KH – Tài chính",
+   "UC hỗ trợ": "UC-HP-03"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_03_DangKyHocPhan",
+   "Mã hoạt động": "T11",
+   "Hoạt động": "Kiểm tra báo cáo đối soát",
+   "Người thực hiện": "Phòng KH – Tài chính",
+   "UC hỗ trợ": "UC-HP-03"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T1",
+   "Hoạt động": "Nhập điểm trên TMS (hoặc import mẫu chuẩn)",
+   "Người thực hiện": "Giảng viên",
+   "UC hỗ trợ": "UC-DIEM-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T2",
+   "Hoạt động": "Kiểm tra hợp lệ (thang điểm, đủ SV)",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-DIEM-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T3",
+   "Hoạt động": "Khóa & nộp bảng điểm (ký số)",
+   "Người thực hiện": "Giảng viên",
+   "UC hỗ trợ": "UC-DIEM-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T4",
+   "Hoạt động": "Duyệt bảng điểm",
+   "Người thực hiện": "Khoa / Bộ môn",
+   "UC hỗ trợ": "UC-DIEM-02"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T5",
+   "Hoạt động": "Kiểm tra & phát lệnh công bố",
+   "Người thực hiện": "Phòng Khảo thí",
+   "UC hỗ trợ": "UC-DIEM-03"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T6",
+   "Hoạt động": "Công bố điểm, tính GPA, gửi thông báo",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-DIEM-03"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T7",
+   "Hoạt động": "Xem điểm cá nhân",
+   "Người thực hiện": "Sinh viên",
+   "UC hỗ trợ": "UC-DIEM-04"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T8",
+   "Hoạt động": "Gửi yêu cầu phúc khảo trực tuyến",
+   "Người thực hiện": "Sinh viên",
+   "UC hỗ trợ": "UC-DIEM-05"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_04_QuanLyDiem",
+   "Mã hoạt động": "T9",
+   "Hoạt động": "Xử lý phúc khảo, cập nhật điểm (lưu nhật ký)",
+   "Người thực hiện": "Phòng Khảo thí",
+   "UC hỗ trợ": "UC-DIEM-05"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_05_XetHocVu_CanhBao",
+   "Mã hoạt động": "T1",
+   "Hoạt động": "Tính ĐTB, tín chỉ tích lũy, áp quy tắc cảnh báo đã cấu hình",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-CB-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_05_XetHocVu_CanhBao",
+   "Mã hoạt động": "T2",
+   "Hoạt động": "Gửi cảnh báo sớm cho SV & CVHT",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-CB-01, UC-TB-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_05_XetHocVu_CanhBao",
+   "Mã hoạt động": "T3",
+   "Hoạt động": "Xem cảnh báo, đặt lịch tư vấn",
+   "Người thực hiện": "Sinh viên",
+   "UC hỗ trợ": "UC-CB-02"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_05_XetHocVu_CanhBao",
+   "Mã hoạt động": "T4",
+   "Hoạt động": "Tư vấn, ghi nhận kế hoạch học tập",
+   "Người thực hiện": "Cố vấn học tập",
+   "UC hỗ trợ": "UC-CB-03"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_05_XetHocVu_CanhBao",
+   "Mã hoạt động": "T5",
+   "Hoạt động": "Rà soát danh sách xử lý học vụ (cuối kỳ)",
+   "Người thực hiện": "Phòng Đào tạo",
+   "UC hỗ trợ": "UC-CB-01"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_05_XetHocVu_CanhBao",
+   "Mã hoạt động": "T6",
+   "Hoạt động": "Phê duyệt quyết định trực tuyến",
+   "Người thực hiện": "Ban Giám hiệu",
+   "UC hỗ trợ": "UC-CB-04"
+  },
+  {
+   "Quy trình (file .bpmn)": "SAU_05_XetHocVu_CanhBao",
+   "Mã hoạt động": "T7",
+   "Hoạt động": "Cập nhật trạng thái học vụ & dashboard",
+   "Người thực hiện": "Hệ thống TMS",
+   "UC hỗ trợ": "UC-CB-04, UC-BC-01"
+  }
+ ],
+ "gaps": [
+  {
+   "Mã GAP": "GAP-01",
+   "Hướng kiểm tra": "Forward (FEAT → UC)",
+   "Phát hiện": "FEAT-16 'Gợi ý lộ trình môn học bằng AI' không có UC và SUPL nào.",
+   "Mức độ": "Thấp",
+   "Hướng xử lý": "Giữ nguyên vì FEAT-16 xếp Won't cho R1–R2 (Delighter). Ghi trạng thái 'Hoãn' trong sheet FEAT để không bị hiểu là bỏ sót.",
+   "Trạng thái": "Chấp nhận"
+  },
+  {
+   "Mã GAP": "GAP-02",
+   "Hướng kiểm tra": "Forward (BPMN SAU → UC)",
+   "Phát hiện": "Hoạt động 'Giảng dạy theo TKB, điểm danh trên TMS' (sơ đồ SAU tổng thể) không có UC.",
+   "Mức độ": "Trung bình",
+   "Hướng xử lý": "Bổ sung UC-TC-03 'Điểm danh lớp học phần' (actor: Giảng viên) vào FEAT-06; mô tả FEAT-06 được cập nhật.",
+   "Trạng thái": "Đã xử lý (v2.1)"
+  },
+  {
+   "Mã GAP": "GAP-03",
+   "Hướng kiểm tra": "Forward (BPMN SAU → UC)",
+   "Phát hiện": "Hoạt động 'Khóa sổ & lưu trữ hồ sơ số học kỳ' (sơ đồ SAU tổng thể) không có UC.",
+   "Mức độ": "Trung bình",
+   "Hướng xử lý": "Bổ sung UC-MO-05 'Khóa sổ học kỳ' (actor: Chuyên viên PĐT) vào FEAT-14.",
+   "Trạng thái": "Đã xử lý (v2.1)"
+  },
+  {
+   "Mã GAP": "GAP-04",
+   "Hướng kiểm tra": "FURPS+ (Functionality)",
+   "Phát hiện": "Chưa có SUPL về xử lý đồng thời: nhiều SV cùng đăng ký chỗ cuối cùng có thể làm vượt sĩ số.",
+   "Mức độ": "Cao",
+   "Hướng xử lý": "Bổ sung SUPL-F-05 (sĩ số không vượt giới hạn khi đăng ký đồng thời), kiểm chứng bằng load test tranh chấp; UC-DK-01 đã có luồng ngoại lệ 5a tương ứng.",
+   "Trạng thái": "Đã xử lý (v2.1)"
+  },
+  {
+   "Mã GAP": "GAP-05",
+   "Hướng kiểm tra": "FURPS+ (Performance)",
+   "Phát hiện": "FEAT-09 (học phí) chưa có chỉ tiêu hiệu năng riêng; UC-HP-02 nhắc 10 giây nhưng chưa có SUPL tương ứng.",
+   "Mức độ": "Thấp",
+   "Hướng xử lý": "Bổ sung SUPL-P-05 (xác nhận thanh toán ≤ 10 giây). FEAT-13 (Could, R3) sẽ bổ sung chỉ tiêu khi được đưa vào phạm vi.",
+   "Trạng thái": "Đã xử lý (v2.1)"
+  },
+  {
+   "Mã GAP": "GAP-06",
+   "Hướng kiểm tra": "Stakeholder coverage",
+   "Phát hiện": "SH-11 (Bộ GD&ĐT/Pháp chế) và SH-12 (đội dự án) không là actor của UC nào.",
+   "Mức độ": "Thấp",
+   "Hướng xử lý": "Hợp lý: SH-11 được phục vụ gián tiếp qua SUPL-L-01 và FEAT-10; SH-12 không phải người dùng hệ thống.",
+   "Trạng thái": "Chấp nhận"
+  },
+  {
+   "Mã GAP": "GAP-07",
+   "Hướng kiểm tra": "Chất lượng UC",
+   "Phát hiện": "UC-CB-01 ghi actor chính là 'Hệ thống TMS (lịch tự động)', trái với định nghĩa actor chính là vai trò khởi động UC để đạt mục tiêu của mình (mục 4.2.2).",
+   "Mức độ": "Thấp",
+   "Hướng xử lý": "Đổi actor chính thành Chuyên viên PĐT; lịch tự động được mô tả là trigger thời gian.",
+   "Trạng thái": "Đã xử lý (v2.1)"
+  },
+  {
+   "Mã GAP": "GAP-08",
+   "Hướng kiểm tra": "Chất lượng UC",
+   "Phát hiện": "UC-TC-01 gộp hai actor (SV và GV) có mục tiêu và dữ liệu khác nhau.",
+   "Mức độ": "Thấp",
+   "Hướng xử lý": "Tách thành UC-TC-01 'Xem thời khóa biểu cá nhân' (SV) và UC-TC-04 'Xem lịch giảng dạy' (GV).",
+   "Trạng thái": "Đã xử lý (v2.1)"
+  },
+  {
+   "Mã GAP": "GAP-09",
+   "Hướng kiểm tra": "Tính rõ ràng (NEED → FEAT)",
+   "Phát hiện": "NEED-07 và FEAT-08 dùng cụm 'số liệu chính' nhưng chưa định nghĩa chỉ số nào.",
+   "Mức độ": "Trung bình",
+   "Hướng xử lý": "Bổ sung bộ chỉ số vào mô tả FEAT-08 (tỉ lệ đăng ký trực tuyến, số lớp mở/hủy, tỉ lệ cảnh báo học vụ, tiến độ nộp điểm, tỉ lệ thu học phí); cần BGH xác nhận.",
+   "Trạng thái": "Đã xử lý, chờ BGH xác nhận"
+  },
+  {
+   "Mã GAP": "GAP-10",
+   "Hướng kiểm tra": "Backward (UC → FEAT → NEED)",
+   "Phát hiện": "Không có UC nào 'vô thừa nhận': mọi UC truy vết được về FEAT và NEED.",
+   "Mức độ": "—",
+   "Hướng xử lý": "Không cần xử lý.",
+   "Trạng thái": "Đạt"
+  },
+  {
+   "Mã GAP": "GAP-11",
+   "Hướng kiểm tra": "Forward (BPMN SAU → UC)",
+   "Phát hiện": "Hoạt động 'Rà soát TKB nháp của khoa' (QT2 SAU) không có UC; khoa chỉ xuất hiện ở UC-MO-01.",
+   "Mức độ": "Trung bình",
+   "Hướng xử lý": "Bổ sung UC-TKB-05 'Rà soát TKB nháp của khoa' (actor: Trưởng khoa) vào FEAT-02.",
+   "Trạng thái": "Đã xử lý (v2.1)"
+  }
+ ],
+ "tm_need_feat": {
+  "NEED-01": [
+   "FEAT-01",
+   "FEAT-03",
+   "FEAT-12",
+   "FEAT-14"
+  ],
+  "NEED-02": [
+   "FEAT-02",
+   "FEAT-14"
+  ],
+  "NEED-03": [
+   "FEAT-03",
+   "FEAT-04",
+   "FEAT-16"
+  ],
+  "NEED-04": [
+   "FEAT-05"
+  ],
+  "NEED-05": [
+   "FEAT-06"
+  ],
+  "NEED-06": [
+   "FEAT-07",
+   "FEAT-12"
+  ],
+  "NEED-07": [
+   "FEAT-08"
+  ],
+  "NEED-08": [
+   "FEAT-09"
+  ],
+  "NEED-09": [
+   "FEAT-03",
+   "FEAT-10"
+  ],
+  "NEED-10": [
+   "FEAT-05",
+   "FEAT-11",
+   "FEAT-15"
+  ],
+  "NEED-11": [
+   "FEAT-01"
+  ],
+  "NEED-12": [
+   "FEAT-01",
+   "FEAT-06"
+  ],
+  "NEED-13": [
+   "FEAT-12"
+  ],
+  "NEED-14": [
+   "FEAT-13"
+  ]
+ },
+ "tm_feat_supl": {
+  "FEAT-01": [
+   "SUPL-F-01",
+   "SUPL-F-05",
+   "SUPL-U-01",
+   "SUPL-U-02",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-R-02",
+   "SUPL-P-01",
+   "SUPL-P-02",
+   "SUPL-S-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-IM-01",
+   "SUPL-I-02",
+   "SUPL-PH-01",
+   "SUPL-L-01"
+  ],
+  "FEAT-02": [
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-P-03",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-PH-01"
+  ],
+  "FEAT-03": [
+   "SUPL-F-01",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-PH-01",
+   "SUPL-L-01"
+  ],
+  "FEAT-04": [
+   "SUPL-U-02",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-PH-01"
+  ],
+  "FEAT-05": [
+   "SUPL-F-03",
+   "SUPL-F-04",
+   "SUPL-U-02",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-R-02",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-IM-01",
+   "SUPL-I-02",
+   "SUPL-I-04",
+   "SUPL-PH-01"
+  ],
+  "FEAT-06": [
+   "SUPL-F-04",
+   "SUPL-U-02",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-P-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-I-04",
+   "SUPL-PH-01"
+  ],
+  "FEAT-07": [
+   "SUPL-F-03",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-PH-01",
+   "SUPL-L-01"
+  ],
+  "FEAT-08": [
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-P-04",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-I-04",
+   "SUPL-PH-01"
+  ],
+  "FEAT-09": [
+   "SUPL-F-04",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-R-02",
+   "SUPL-P-05",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-I-01",
+   "SUPL-PH-01"
+  ],
+  "FEAT-10": [
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-PH-01",
+   "SUPL-L-01"
+  ],
+  "FEAT-11": [
+   "SUPL-F-02",
+   "SUPL-F-04",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-I-03",
+   "SUPL-PH-01"
+  ],
+  "FEAT-12": [
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-I-02",
+   "SUPL-PH-01"
+  ],
+  "FEAT-13": [
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-PH-01"
+  ],
+  "FEAT-14": [
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-PH-01"
+  ],
+  "FEAT-15": [
+   "SUPL-F-02",
+   "SUPL-U-03",
+   "SUPL-R-01",
+   "SUPL-S-02",
+   "SUPL-D-01",
+   "SUPL-I-03",
+   "SUPL-PH-01"
+  ],
+  "FEAT-16": []
+ }
+}

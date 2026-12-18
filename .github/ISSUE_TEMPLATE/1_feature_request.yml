@@ -1,0 +1,73 @@
+name: "✨ Feature Request (FEAT)"
+description: Đề xuất một tính năng (FEAT) truy vết về NEED — sẽ là Epic chứa các UC/SUPL.
+title: "[FEAT-xx] <Tên tính năng>"
+labels: ["type:epic", "kind:feature", "status:backlog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Quy ước:** mỗi FEAT phải truy vết ít nhất một NEED. Sau khi tạo, gắn nhãn `NEED-xx`, nhãn ưu tiên `P0–P3` và milestone (Phase).
+  - type: input
+    id: feat_id
+    attributes:
+      label: Mã FEAT
+      placeholder: FEAT-17
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả tính năng
+      description: Hệ thống cho phép ai làm gì, đem lại giá trị gì.
+    validations:
+      required: true
+  - type: input
+    id: needs
+    attributes:
+      label: Truy vết NEED (issue #)
+      placeholder: "#1 NEED-01, #12 NEED-12"
+    validations:
+      required: true
+  - type: input
+    id: stakeholders
+    attributes:
+      label: Stakeholder hưởng lợi
+      placeholder: SV, PĐT
+  - type: dropdown
+    id: moscow
+    attributes:
+      label: Ưu tiên (MoSCoW)
+      options: ["Must (P0)", "Should (P1)", "Could (P2)", "Won't (P3)"]
+    validations:
+      required: true
+  - type: dropdown
+    id: kano
+    attributes:
+      label: Phân loại Kano
+      options: [Basic, Performance, Delighter, Indifferent]
+  - type: dropdown
+    id: release
+    attributes:
+      label: Bản phát hành dự kiến
+      options: ["Phase 1 — MVP (R1)", "Phase 2 — Enhanced (R2)", "Phase 3 — Advanced (R3)", "Sau R3"]
+  - type: input
+    id: effort
+    attributes:
+      label: Effort (ngày công) / Rủi ro
+      placeholder: "15 ngày công — Rủi ro: Trung bình"
+  - type: input
+    id: deps
+    attributes:
+      label: Phụ thuộc (H = cứng, S = mềm, D = dữ liệu)
+      placeholder: "#17 FEAT-03 (H), #26 FEAT-12 (S)"
+  - type: textarea
+    id: children
+    attributes:
+      label: Use Case & SUPL (task list)
+      description: Liệt kê các Story/Task con; dùng "- [ ] #số" để GitHub theo dõi tiến độ.
+      value: |
+        ### Use Case (Story)
+        - [ ] #
+
+        ### Yêu cầu bổ sung (Task — SUPL)
+        - [ ] #

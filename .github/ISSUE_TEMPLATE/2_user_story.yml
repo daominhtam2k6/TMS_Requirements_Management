@@ -1,0 +1,62 @@
+name: "📖 User Story / Use Case (UC)"
+description: Một Use Case (Story) thuộc một FEAT.
+title: "[UC-XX-nn] <Tên use case>"
+labels: ["type:story", "kind:use-case", "status:backlog"]
+body:
+  - type: input
+    id: uc_id
+    attributes:
+      label: Mã UC
+      placeholder: UC-DK-06
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      value: "Là <actor>, tôi muốn <mục tiêu> để <giá trị>."
+    validations:
+      required: true
+  - type: input
+    id: actors
+    attributes:
+      label: Actor chính / Actor phụ
+      placeholder: "Sinh viên / Hệ thống Email"
+    validations:
+      required: true
+  - type: input
+    id: feat
+    attributes:
+      label: Thuộc FEAT (Epic) — issue #
+      description: Sau khi tạo, thêm UC này vào task list của Epic FEAT (hoặc dùng "Add sub-issue").
+      placeholder: "#15 FEAT-01"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Mức đặc tả
+      options: [Brief, Summary, Fully-dressed]
+  - type: textarea
+    id: flow
+    attributes:
+      label: Luồng sự kiện
+      value: |
+        **Tiền điều kiện:**
+        **Luồng chính:**
+        1.
+        **Luồng thay thế / ngoại lệ:**
+        **Hậu điều kiện:**
+  - type: input
+    id: bpmn
+    attributes:
+      label: Hoạt động BPMN (SAU) được hỗ trợ
+      placeholder: "SAU_03_DangKyHocPhan / T2"
+  - type: textarea
+    id: ac
+    attributes:
+      label: Tiêu chí chấp nhận
+      value: |
+        - [ ] Given … When … Then …
+    validations:
+      required: true

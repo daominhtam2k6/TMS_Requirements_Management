@@ -1,0 +1,46 @@
+name: "🐞 Bug Report"
+description: Hành vi của hệ thống / tài liệu sai lệch so với yêu cầu đã đặc tả.
+title: "[BUG] <Tóm tắt lỗi>"
+labels: ["kind:bug", "status:backlog"]
+body:
+  - type: input
+    id: req
+    attributes:
+      label: Yêu cầu bị vi phạm (issue #)
+      description: UC/SUPL/FEAT mà hành vi đúng được đặc tả.
+      placeholder: "#31 UC-DK-01, #80 SUPL-F-05"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      value: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi (theo yêu cầu)
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ nghiêm trọng
+      options: ["P0 — Chặn vận hành", "P1 — Cao", "P2 — Trung bình", "P3 — Thấp"]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Môi trường / phiên bản
+      placeholder: "Staging, Chrome 120, R1-rc2"

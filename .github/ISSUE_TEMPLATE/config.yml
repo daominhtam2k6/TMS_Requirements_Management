@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Cổng thông tin kho yêu cầu (README)
+    url: https://github.com/daominhtam2k6/TMS_Requirements_Management#readme
+    about: Quy ước đặt mã, nhãn, quy trình trước khi tạo yêu cầu mới.
+  - name: 🔗 Traceability Matrix
+    url: https://github.com/daominhtam2k6/TMS_Requirements_Management/blob/main/docs/wiki/Traceability-Matrix.md
+    about: Kiểm tra yêu cầu đã tồn tại chưa trước khi tạo mới.

@@ -1,0 +1,57 @@
+name: "🔁 Change Request (CR)"
+description: Đề nghị thay đổi một yêu cầu đã baseline — cần phân tích tác động trước khi duyệt.
+title: "[CR-xx] <Tóm tắt thay đổi>"
+labels: ["kind:change-request", "status:in-analysis"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mọi thay đổi với yêu cầu ở trạng thái `status:specified` (baselined) phải qua CR. Dùng **Traceability Matrix** để xác định phạm vi ảnh hưởng (NEED → FEAT → UC/SUPL).
+  - type: input
+    id: requester
+    attributes:
+      label: Người đề nghị / Stakeholder
+      placeholder: "SH-02 Trưởng phòng Đào tạo"
+    validations:
+      required: true
+  - type: input
+    id: affected
+    attributes:
+      label: Yêu cầu bị ảnh hưởng (issue #)
+      placeholder: "#15 FEAT-01, #31 UC-DK-01"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Nội dung thay đổi (hiện tại → đề xuất)
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Lý do / nguồn gốc (Origin)
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Phân tích tác động
+      value: |
+        - Phạm vi (NEED/FEAT/UC/SUPL liên quan):
+        - Effort ước tính (ngày công):
+        - Ảnh hưởng tiến độ / milestone:
+        - Rủi ro:
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Mức khẩn
+      options: ["P0 — Khẩn", "P1 — Cao", "P2 — Trung bình", "P3 — Thấp"]
+  - type: checkboxes
+    id: ccb
+    attributes:
+      label: Phê duyệt (CCB)
+      options:
+        - label: Product Owner (Trưởng phòng Đào tạo) đồng ý
+        - label: Tech Lead đánh giá khả thi
+        - label: Cập nhật Traceability Matrix sau khi duyệt
