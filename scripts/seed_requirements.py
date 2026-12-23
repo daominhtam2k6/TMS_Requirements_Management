@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "requirements" / "tms_requirements.json").read_text(encoding="utf-8"))
+EXTRA = json.loads((ROOT / "requirements" / "bai5_bo_sung.json").read_text(encoding="utf-8"))  # AC, SUPL → UC (Bài 5)
 MATRIX_OUT = ROOT / "docs" / "wiki" / "Traceability-Matrix.md"
 DEPS_OUT = ROOT / "docs" / "wiki" / "Feature-Dependency-Matrix.md"
 
@@ -54,6 +55,9 @@ LABELS = [
     ("status:in-dev", "fef2c0", "Đang phát triển"),
     ("status:in-review", "f9d0c4", "Đang review / kiểm thử"),
     ("status:done", "0e8a16", "Hoàn thành"),
+    ("blocked", "d73a4a", "Bị chặn bởi phụ thuộc hoặc chờ quyết định"),
+    ("scope:system-wide", "5a6b7b", "SUPL áp cho toàn hệ thống, không gắn với UC riêng"),
+    ("kind:report", "1b7c83", "Dashboard và báo cáo tuần cho PO"),
     ("furps:functionality", "1f883d", "F — Chức năng (độ chính xác, bảo mật, kiểm toán)"),
     ("furps:usability", "2da44e", "U — Khả dụng"),
     ("furps:reliability", "4ac26b", "R — Tin cậy"),
@@ -103,6 +107,13 @@ FEAT_NEEDS = {f: [n for n, fs in NEED_FEATS.items() if f in fs] for f in FEAT_BY
 FEAT_UCS = {f: [u["UC ID"] for u in UCS if u["FEAT"] == f] for f in FEAT_BY}
 FEAT_SUPLS = DATA["tm_feat_supl"]                   # FEAT -> [SUPL]
 SUPL_FEATS = {s["SUPL ID"]: [f for f, ss in FEAT_SUPLS.items() if s["SUPL ID"] in ss] for s in SUPLS}
+UC_AC = {u: v["ac"] for u, v in EXTRA["uc"].items()}
+SUPL_UCS, SYSTEM_WIDE = EXTRA["supl_uc"], set(EXTRA["supl_toan_he_thong"])
+UC_SUPLS = {u["UC ID"]: [s for s, us in SUPL_UCS.items() if u["UC ID"] in us] for u in UCS}
+ACTOR_SH = [("Người dùng", ["SH-03", "SH-05", "SH-06"]), ("Sinh viên", ["SH-06"]), ("Giảng viên", ["SH-05"]),
+            ("Chuyên viên PĐT", ["SH-03"]), ("Trưởng khoa", ["SH-04"]), ("Trưởng bộ môn", ["SH-04"]),
+            ("Chuyên viên Khảo thí", ["SH-08"]), ("Cố vấn học tập", ["SH-07"]), ("Kế toán", ["SH-09"]),
+            ("Ban Giám hiệu", ["SH-01"]), ("Quản trị hệ thống", ["SH-10"])]
 UC_BPMN = {}
 for row in DATA["bpmn_uc"]:
     for uc in ids(row["UC hỗ trợ"], "UC"):
@@ -120,6 +131,17 @@ for u in UCS:
 for s in SUPLS:
     short = s["Mô tả"].split(";")[0].split(" (bổ sung")[0]
     TITLES[s["SUPL ID"]] = f'[{s["SUPL ID"]}] {short[:90]}'
+
+
+def uc_stakeholders(u):
+    actors = f'{u["Actor chính"]}; {u["Actor phụ"]}'
+    codes = sorted({c for key, cs in ACTOR_SH if key in actors for c in cs})
+    return ", ".join(f"{c} {SH[c]}" for c in codes)
+
+
+def supl_stakeholders(s):
+    codes = sorted({c for n in NEEDS if n["NEED ID"] in ids(s["NEED liên quan"], "NEED") for c in ids(n["Stakeholder"], "SH")})
+    return ", ".join(f"{c} {SH[c]}" for c in codes)
 
 
 def release(feat):
@@ -143,11 +165,12 @@ def meta(rid):
         return ["type:epic", "kind:feature", prio(f["Ưu tiên (MoSCoW)"]), st] + FEAT_NEEDS[rid], release(rid)
     if rid.startswith("UC"):
         u = next(x for x in UCS if x["UC ID"] == rid)
-        st = "status:specified" if u["Mức đặc tả"] == "Fully-dressed" else "status:in-analysis"
+        st = "status:specified" if rid in UC_AC else "status:in-analysis"
         return ["type:story", "kind:use-case", prio(u["Ưu tiên"]), st] + FEAT_NEEDS[u["FEAT"]], release(u["FEAT"])
     s = next(x for x in SUPLS if x["SUPL ID"] == rid)
     furps = next(lbl for key, lbl in FURPS if s["Loại FURPS+"].startswith(key))
     return (["type:task", "kind:supplementary", furps, prio(s["Ưu tiên"]), "status:specified"]
+            + (["scope:system-wide"] if rid in SYSTEM_WIDE else [])
             + ids(s["NEED liên quan"], "NEED"), earliest(SUPL_FEATS[rid]))
 
 
@@ -207,16 +230,19 @@ def body(rid, num):
     if rid.startswith("UC"):
         u = next(x for x in UCS if x["UC ID"] == rid)
         bp = UC_BPMN.get(rid, [])
+        value = f", để {EXTRA['uc'][rid]['gia_tri']}" if rid in UC_AC else ""
+        ac = UC_AC.get(rid) or ["_Chưa có tiêu chí chi tiết: BA viết theo Given/When/Then trước khi chuyển sang Specified._"]
         return f"""## {rid} — {u['Tên UC']}
 
 **Mô tả ngắn:** {u['Mô tả ngắn']}
 
-**User story:** Là *{u['Actor chính']}*, tôi muốn **{u['Tên UC'][0].lower() + u['Tên UC'][1:]}** trên TMS.
+**User story:** Là *{u['Actor chính']}*, tôi muốn **{u['Tên UC'][0].lower() + u['Tên UC'][1:]}** trên TMS{value}.
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Actor chính | {u['Actor chính']} |
 | Actor phụ | {u['Actor phụ']} |
+| Stakeholder | {uc_stakeholders(u)} |
 | Thuộc FEAT (Epic) | {ref(u['FEAT'])} {u['FEAT']} |
 | Truy vết NEED | {', '.join(ref(n) + ' ' + n for n in FEAT_NEEDS[u['FEAT']])} |
 | Ưu tiên | {u['Ưu tiên']} |
@@ -226,11 +252,17 @@ def body(rid, num):
 ### Hoạt động BPMN (SAU) được hỗ trợ
 """ + ("\n".join(f"- {b}" for b in bp) or "- —") + """
 
+### SUPL áp dụng cho UC này
+""" + ("\n".join(f"- {ref(x)} {TITLES[x]}" for x in UC_SUPLS[rid]) or "- Không có SUPL riêng; áp dụng các SUPL toàn hệ thống") + """
+
 ### Tiêu chí chấp nhận
-- [ ] Luồng chính chạy đúng như đặc tả UC
-- [ ] Các luồng thay thế / ngoại lệ được xử lý
-- [ ] Đáp ứng các SUPL liên quan của FEAT cha""" + foot
+""" + "\n".join(f"- [ ] {a}" for a in ac) + foot
     s = next(x for x in SUPLS if x["SUPL ID"] == rid)
+    if rid in SYSTEM_WIDE:
+        uc_txt = "Toàn hệ thống (`scope:system-wide`): áp cho mọi UC, không gắn UC riêng"
+    else:
+        uc_txt = "\n".join(f"- {ref(u)} {TITLES[u]}" for u in SUPL_UCS[rid])
+    ac = EXTRA["supl_ac"].get(rid) or [s["Cách kiểm chứng"]]
     return f"""## {rid} — {s['Loại FURPS+']}
 
 **Mô tả:** {s['Mô tả']}
@@ -240,10 +272,15 @@ def body(rid, num):
 | Loại FURPS+ | {s['Loại FURPS+']} |
 | FEAT liên quan | {', '.join(ref(f) + ' ' + f for f in SUPL_FEATS[rid])} (gốc: {s['FEAT liên quan']}) |
 | NEED liên quan | {', '.join(ref(n) + ' ' + n for n in ids(s['NEED liên quan'], 'NEED'))} |
+| Stakeholder | {supl_stakeholders(s)} |
 | Ưu tiên | {s['Ưu tiên']} |
+| Cách kiểm chứng | {s['Cách kiểm chứng']} |
 
-### Cách kiểm chứng (tiêu chí chấp nhận)
-- [ ] {s['Cách kiểm chứng']}""" + foot
+### UC liên quan
+{uc_txt}
+
+### Tiêu chí chấp nhận
+""" + "\n".join(f"- [ ] {a}" for a in ac) + foot
 
 
 # ---------------------------------------------------------------- ma trận dấu vết
@@ -266,9 +303,9 @@ def matrix_md(num):
     L += ["", "## 3. UC → FEAT → NEED (backward)", "", "| UC | Issue | Tên | Actor chính | FEAT | NEED |", "|---|---|---|---|---|---|"]
     for u in UCS:
         L.append(f'| {u["UC ID"]} | {r(u["UC ID"])} | {u["Tên UC"]} | {u["Actor chính"]} | {u["FEAT"]} {r(u["FEAT"])} | {", ".join(FEAT_NEEDS[u["FEAT"]])} |')
-    L += ["", "## 4. SUPL (FURPS+) → FEAT / NEED", "", "| SUPL | Issue | Loại FURPS+ | FEAT | NEED | Kiểm chứng |", "|---|---|---|---|---|---|"]
+    L += ["", "## 4. SUPL (FURPS+) → FEAT / UC / NEED", "", "| SUPL | Issue | Loại FURPS+ | FEAT | UC | NEED | Kiểm chứng |", "|---|---|---|---|---|---|---|"]
     for s in SUPLS:
-        L.append(f'| {s["SUPL ID"]} | {r(s["SUPL ID"])} | {s["Loại FURPS+"]} | {", ".join(SUPL_FEATS[s["SUPL ID"]])} | {s["NEED liên quan"]} | {s["Cách kiểm chứng"]} |')
+        L.append(f'| {s["SUPL ID"]} | {r(s["SUPL ID"])} | {s["Loại FURPS+"]} | {", ".join(SUPL_FEATS[s["SUPL ID"]])} | {", ".join(f"{u} {r(u)}" for u in SUPL_UCS.get(s["SUPL ID"], [])) or "Toàn hệ thống"} | {s["NEED liên quan"]} | {s["Cách kiểm chứng"]} |')
     L += ["", "## 5. Ma trận NEED × FEAT", ""]
     fids = [f["FEAT ID"] for f in FEATS]
     L.append("| NEED | " + " | ".join(f.replace("FEAT-", "F") for f in fids) + " |")
@@ -403,6 +440,11 @@ def main():
     print("== Issues (lượt 2: thân + task list + cross-reference)")
     for rid in ORDER:
         labels, rel = meta(rid)
+        if rid in existing:  # chạy lại: giữ trạng thái và nhãn blocked đang có trên issue
+            now = {l["name"] for l in existing[rid]["labels"]}
+            if any(l.startswith("status:") for l in now):
+                labels = [l for l in labels if not l.startswith("status:")] + sorted(l for l in now if l.startswith("status:"))
+            labels += ["blocked"] if "blocked" in now else []
         payload = {"title": TITLES[rid], "body": body(rid, num), "labels": labels}
         if rel:
             payload["milestone"] = ms[rel]

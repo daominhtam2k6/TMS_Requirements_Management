@@ -1,0 +1,162 @@
+{
+ "ghi_chu": "Phần bổ sung ở Bài 5 (case study 5.7) cho tms_requirements.json: tiêu chí chấp nhận chi tiết, giá trị của user story, liên kết SUPL → UC. Từ Bài 5, GitHub Issues là kho quản lý yêu cầu chính.",
+ "bo_trong_tam": {
+  "NEED": ["NEED-01", "NEED-06", "NEED-10"],
+  "FEAT": ["FEAT-01", "FEAT-03", "FEAT-05", "FEAT-07", "FEAT-11", "FEAT-12", "FEAT-14", "FEAT-15"],
+  "UC": ["UC-DK-01", "UC-DK-02", "UC-MO-03", "UC-CTDT-02", "UC-DIEM-01", "UC-DIEM-03", "UC-CB-01", "UC-XT-01", "UC-TB-01", "UC-ND-01"],
+  "SUPL": ["SUPL-F-03", "SUPL-U-01", "SUPL-R-02", "SUPL-P-01", "SUPL-S-01"]
+ },
+ "uc": {
+  "UC-DK-01": {
+   "gia_tri": "hoàn thành việc đăng ký cho học kỳ mà không phải đến Phòng Đào tạo",
+   "ac": [
+    "Given SV đã đăng nhập và đợt đăng ký đang mở, When SV chọn một lớp còn chỗ, đủ tiên quyết, không trùng lịch, không vượt giới hạn tín chỉ và nhấn “Đăng ký”, Then đăng ký được lưu, sĩ số lớp tăng đúng 1 và màn hình hiện kết quả kèm học phí tạm tính.",
+    "Given SV chưa đạt học phần tiên quyết, When SV đăng ký học phần đó, Then hệ thống từ chối và nêu đúng tên học phần tiên quyết còn thiếu.",
+    "Given lớp được chọn trùng lịch với lớp đã đăng ký, When SV nhấn “Đăng ký”, Then hệ thống từ chối, chỉ ra lớp bị trùng và gợi ý lớp khác của cùng học phần (nếu có).",
+    "Given tổng tín chỉ sau khi thêm lớp vượt giới hạn đang cấu hình (mặc định 24), When SV nhấn “Đăng ký”, Then hệ thống từ chối và hiện số tín chỉ bị vượt.",
+    "Given lớp còn đúng 1 chỗ và nhiều SV cùng nhấn “Đăng ký”, When hệ thống xử lý, Then đúng 1 SV thành công, các SV còn lại được đề nghị vào danh sách chờ.",
+    "Given đăng ký thành công, When 5 phút trôi qua, Then email xác nhận đã được gửi tới SV; nếu gửi lỗi, hệ thống thử lại tối đa 3 lần và đăng ký vẫn có hiệu lực."
+   ]
+  },
+  "UC-DK-02": {
+   "gia_tri": "điều chỉnh kế hoạch học tập mà không bị tính học phí cho lớp không học",
+   "ac": [
+    "Given SV có lớp đã đăng ký và còn trong thời gian cho phép hủy, When SV chọn “Hủy” và xác nhận, Then lớp bị gỡ khỏi kết quả đăng ký, sĩ số giảm đúng 1 và học phí tạm tính được tính lại.",
+    "Given đã hết thời gian cho phép hủy, When SV mở kết quả đăng ký, Then nút “Hủy” bị khóa và hệ thống hiện ngày hết hạn.",
+    "Given lớp có danh sách chờ, When một SV hủy thành công, Then SV đứng đầu danh sách chờ và còn đủ điều kiện được ghi danh tự động, có email thông báo.",
+    "Given SV đang ở hộp thoại xác nhận, When SV chọn “Không”, Then không có dữ liệu nào thay đổi."
+   ]
+  },
+  "UC-MO-03": {
+   "gia_tri": "mở đăng ký đúng thời gian và đúng đối tượng, tránh dồn tải",
+   "ac": [
+    "Given kế hoạch mở lớp của học kỳ đã được duyệt, When chuyên viên tạo đợt đăng ký với thời gian bắt đầu, kết thúc và đối tượng (khóa/ngành), Then đợt được lưu và chỉ SV thuộc đối tượng nhìn thấy.",
+    "Given thời gian kết thúc sớm hơn hoặc bằng thời gian bắt đầu, When chuyên viên lưu, Then hệ thống báo lỗi và không lưu.",
+    "Given hai đợt có cùng đối tượng và giao nhau về thời gian, When chuyên viên lưu đợt thứ hai, Then hệ thống từ chối và chỉ ra đợt bị giao.",
+    "Given đợt đăng ký đến giờ kết thúc, When SV đang thao tác nhấn “Đăng ký”, Then hệ thống không ghi nhận và thông báo đợt đã đóng."
+   ]
+  },
+  "UC-CTDT-02": {
+   "gia_tri": "việc kiểm tra điều kiện đăng ký luôn dựa trên dữ liệu học phần đúng",
+   "ac": [
+    "Given chuyên viên có quyền quản lý danh mục, When thêm học phần với mã chưa tồn tại, tên, số tín chỉ và điều kiện tiên quyết, Then học phần được lưu và tra cứu được ngay.",
+    "Given mã học phần đã tồn tại, When chuyên viên lưu, Then hệ thống từ chối và mở liên kết tới học phần đang dùng mã đó.",
+    "Given học phần A là tiên quyết của B, When chuyên viên khai báo B là tiên quyết của A, Then hệ thống từ chối vì tạo vòng tiên quyết.",
+    "Given học phần đã có lớp mở trong học kỳ hiện tại, When chuyên viên xóa học phần, Then hệ thống không cho xóa, chỉ cho chuyển sang “Ngừng sử dụng” từ học kỳ sau."
+   ]
+  },
+  "UC-DIEM-01": {
+   "gia_tri": "nộp bảng điểm đúng hạn và chỉ phải nhập một lần",
+   "ac": [
+    "Given GV được phân công lớp và còn hạn nhập điểm, When GV nhập đủ điểm hợp lệ (thang 0–10, tối đa 1 chữ số thập phân) và nhấn “Nộp bảng điểm”, Then bảng điểm chuyển sang “Đã nộp”, bị khóa sửa và trưởng bộ môn nhận thông báo.",
+    "Given có ô điểm ngoài thang hoặc sai định dạng, When GV rời ô, Then ô được đánh dấu lỗi và nút “Nộp” bị khóa.",
+    "Given còn SV chưa có điểm và không được đánh dấu vắng/hoãn thi, When GV nhấn “Nộp”, Then hệ thống liệt kê các SV còn thiếu và không cho nộp.",
+    "Given GV import file theo mẫu Excel chuẩn, When file có dòng lỗi, Then hệ thống hiện bản xem trước, đánh dấu dòng lỗi và chỉ ghi dữ liệu sau khi GV xác nhận.",
+    "Given GV không được phân công lớp, When GV mở đường dẫn bảng điểm của lớp đó, Then hệ thống từ chối truy cập và ghi nhật ký."
+   ]
+  },
+  "UC-DIEM-03": {
+   "gia_tri": "sinh viên nhận được điểm chính thức sớm và thống nhất một nguồn",
+   "ac": [
+    "Given bảng điểm đã được trưởng bộ môn duyệt, When chuyên viên Khảo thí nhấn “Công bố”, Then SV của lớp xem được điểm, GPA được tính lại và email thông báo được gửi.",
+    "Given bảng điểm chưa được duyệt, When chuyên viên mở danh sách công bố, Then bảng điểm đó không có trong danh sách.",
+    "Given bảng điểm đã công bố, When có người sửa điểm qua quy trình phúc khảo, Then nhật ký lưu người sửa, thời điểm, giá trị cũ và giá trị mới.",
+    "Given chuyên viên chọn công bố nhiều lớp, When một lớp gặp lỗi, Then các lớp còn lại vẫn được công bố và lớp lỗi được liệt kê kèm lý do."
+   ]
+  },
+  "UC-CB-01": {
+   "gia_tri": "phát hiện sinh viên có nguy cơ sớm và áp quy chế thống nhất",
+   "ac": [
+    "Given ngưỡng cảnh báo đã cấu hình và điểm đã công bố, When đến lịch xét (giữa kỳ hoặc cuối kỳ), Then hệ thống tạo danh sách SV thuộc diện cảnh báo, mỗi SV kèm tiêu chí bị vi phạm.",
+    "Given SV không vi phạm ngưỡng nào, When hệ thống xét xong, Then SV đó không có trong danh sách.",
+    "Given chuyên viên loại một SV khỏi danh sách, When lưu, Then hệ thống bắt buộc nhập lý do và ghi nhật ký.",
+    "Given chuyên viên xác nhận danh sách, When gửi cảnh báo, Then SV và cố vấn học tập của SV đều nhận được thông báo, dự thảo quyết định được chuyển sang bước phê duyệt (UC-CB-04).",
+    "Given còn bảng điểm chưa công bố, When chạy xét, Then hệ thống cảnh báo số lớp còn thiếu và yêu cầu chuyên viên xác nhận trước khi tiếp tục."
+   ]
+  },
+  "UC-XT-01": {
+   "gia_tri": "dùng một tài khoản của trường và chỉ thấy chức năng đúng vai trò",
+   "ac": [
+    "Given người dùng có tài khoản trường đang hoạt động, When đăng nhập thành công qua SSO, Then hệ thống mở trang chủ đúng vai trò (SV, GV hoặc cán bộ).",
+    "Given tài khoản bị khóa trên TMS, When SSO xác thực thành công, Then TMS vẫn từ chối và hiện thông tin liên hệ Phòng CNTT.",
+    "Given phiên không có thao tác trong 30 phút, When người dùng thao tác tiếp, Then hệ thống yêu cầu đăng nhập lại.",
+    "Given dịch vụ SSO không phản hồi trong 10 giây, When người dùng đăng nhập, Then hệ thống báo sự cố xác thực, không hiện lỗi kỹ thuật và ghi log."
+   ]
+  },
+  "UC-TB-01": {
+   "gia_tri": "thông tin đến đúng người mà không phải dán bảng tin hay gọi từng lớp",
+   "ac": [
+    "Given chuyên viên đã soạn tiêu đề, nội dung và chọn nhóm nhận (khóa, ngành, lớp), When nhấn “Gửi”, Then thông báo xuất hiện trong ứng dụng của đúng nhóm đó và được gửi qua email.",
+    "Given nhóm nhận không có người dùng nào, When nhấn “Gửi”, Then hệ thống không gửi và yêu cầu chọn lại nhóm.",
+    "Given người nhận đã tắt kênh email cho loại thông báo này, When thông báo được gửi, Then người đó chỉ nhận trong ứng dụng.",
+    "Given thông báo đã gửi, When chuyên viên mở chi tiết, Then hệ thống hiện số gửi thành công, số lỗi và cho gửi lại phần lỗi."
+   ]
+  },
+  "UC-ND-01": {
+   "gia_tri": "mọi người dùng có đúng tài khoản, đúng trạng thái",
+   "ac": [
+    "Given hồ sơ SV/GV mới có trong hệ thống nguồn, When chạy đồng bộ, Then tài khoản được tạo với vai trò mặc định và không tạo trùng mã SV/GV.",
+    "Given quản trị viên khóa một tài khoản, When lưu, Then các phiên đang mở của tài khoản bị kết thúc và lần đăng nhập sau bị từ chối.",
+    "Given một dòng dữ liệu nguồn thiếu mã hoặc email, When đồng bộ, Then dòng đó bị bỏ qua, được ghi vào báo cáo lỗi và các dòng khác vẫn được xử lý.",
+    "Given quản trị viên tạo, khóa hoặc đổi vai trò tài khoản, When thao tác hoàn tất, Then nhật ký lưu người thực hiện, thời điểm và nội dung thay đổi."
+   ]
+  },
+  "UC-HP-02": {
+   "gia_tri": "học phí được ghi nhận ngay, không phải đối chiếu thủ công",
+   "ac": [
+    "Given SV có khoản học phí chưa nộp, When thanh toán thành công tại cổng ngân hàng, Then công nợ được cập nhật trong ≤ 10 giây sau khi cổng trả kết quả và SV nhận biên lai điện tử.",
+    "Given SV hủy tại cổng thanh toán, When quay lại TMS, Then giao dịch ở trạng thái “Đã hủy” và công nợ giữ nguyên.",
+    "Given cổng không phản hồi trong 15 phút, When hết thời gian chờ, Then giao dịch chuyển “Chờ xác nhận”, hệ thống tự truy vấn lại và nhắc SV không thanh toán lặp.",
+    "Given số tiền nhận khác số phải nộp, When ghi nhận giao dịch, Then giao dịch được đánh dấu chênh lệch để Phòng KH–TC xử lý (UC-HP-03)."
+   ]
+  }
+ },
+ "supl_ac": {
+  "SUPL-F-03": [
+   "Sửa, xóa 20 điểm và 5 quyết định học vụ mẫu: nhật ký có đủ 25/25 bản ghi với người thực hiện, thời điểm, giá trị cũ, giá trị mới.",
+   "Không vai trò nào, kể cả quản trị hệ thống, sửa hoặc xóa được nhật ký từ giao diện.",
+   "Chính sách lưu trữ được cấu hình tối thiểu 5 năm; khôi phục và đọc được bản ghi cũ từ bản sao lưu."
+  ],
+  "SUPL-U-01": [
+   "Usability test với 10 SV năm nhất chưa dùng TMS, không được hướng dẫn: ≥ 9/10 đăng ký xong 5 học phần trong ≤ 5 phút.",
+   "Trong cùng bài test, không SV nào phải hỏi người điều phối để hiểu thông báo lỗi."
+  ],
+  "SUPL-R-02": [
+   "Diễn tập khôi phục mỗi học kỳ: dữ liệu mất tối đa 15 phút (RPO), hệ thống hoạt động lại trong ≤ 30 phút (RTO).",
+   "Tắt đột ngột máy chủ ứng dụng khi đang đăng ký: 100% đăng ký đã hiện xác nhận vẫn còn sau khi khởi động lại.",
+   "Bản sao lưu hằng ngày có kiểm tra toàn vẹn tự động và cảnh báo khi lỗi."
+  ],
+  "SUPL-P-01": [
+   "Load test 5.000 người dùng đồng thời trong 30 phút trên staging tương đương production: ≥ 95% yêu cầu có thời gian phản hồi ≤ 2 giây.",
+   "Tỉ lệ lỗi trong load test < 1%.",
+   "Load test được chạy lại và đạt trước mỗi đợt đăng ký học phần."
+  ],
+  "SUPL-S-01": [
+   "Đổi giới hạn tín chỉ, quy tắc tiên quyết và ngưỡng cảnh báo trên màn hình quản trị: áp dụng cho giao dịch mới trong ≤ 1 phút, không triển khai lại.",
+   "Mỗi lần đổi tham số có nhật ký và ngày hiệu lực; xem lại được giá trị cũ.",
+   "Giá trị không hợp lệ (âm, chữ, để trống) bị từ chối khi lưu."
+  ]
+ },
+ "supl_uc": {
+  "SUPL-F-01": ["UC-DK-01", "UC-DK-05", "UC-CTDT-02"],
+  "SUPL-F-02": ["UC-XT-01", "UC-ND-01"],
+  "SUPL-F-03": ["UC-DIEM-01", "UC-DIEM-02", "UC-DIEM-03", "UC-DIEM-05", "UC-CB-01", "UC-CB-04"],
+  "SUPL-F-04": ["UC-DIEM-01", "UC-DIEM-04", "UC-HP-01", "UC-TC-01", "UC-TC-02", "UC-XT-02"],
+  "SUPL-F-05": ["UC-DK-01", "UC-DK-04"],
+  "SUPL-U-01": ["UC-DK-01"],
+  "SUPL-U-02": ["UC-DK-01", "UC-DK-02", "UC-TD-01", "UC-DIEM-01", "UC-DIEM-04", "UC-TC-01", "UC-TC-04"],
+  "SUPL-R-02": ["UC-DK-01", "UC-DIEM-01", "UC-HP-02"],
+  "SUPL-P-01": ["UC-DK-01", "UC-TC-01"],
+  "SUPL-P-02": ["UC-DK-01", "UC-DK-02"],
+  "SUPL-P-03": ["UC-TKB-03"],
+  "SUPL-P-04": ["UC-BC-01"],
+  "SUPL-P-05": ["UC-HP-02"],
+  "SUPL-S-01": ["UC-QC-01", "UC-DK-01", "UC-CB-01"],
+  "SUPL-I-01": ["UC-HP-02", "UC-HP-03"],
+  "SUPL-I-02": ["UC-TB-01", "UC-DK-01", "UC-DIEM-03"],
+  "SUPL-I-03": ["UC-XT-01", "UC-ND-01"],
+  "SUPL-I-04": ["UC-DIEM-01", "UC-TC-02", "UC-BC-02"],
+  "SUPL-L-01": ["UC-QC-01", "UC-DK-01", "UC-CB-01", "UC-CTDT-01"]
+ },
+ "supl_toan_he_thong": ["SUPL-U-03", "SUPL-R-01", "SUPL-S-02", "SUPL-D-01", "SUPL-IM-01", "SUPL-PH-01"]
+}
