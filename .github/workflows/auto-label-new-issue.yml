@@ -1,0 +1,23 @@
+name: Phân loại issue mới
+
+# CS-5.5a: khi có issue mới, suy ra nhãn từ mã trong tiêu đề ([UC-DK-06], [SUPL-P-06]...),
+# kế thừa NEED và milestone từ FEAT được nhắc tới, và bình luận những thông tin còn thiếu.
+# Đây là tự động hóa theo luật (cấp 1, mục 5.5.1); mức ưu tiên vẫn do PO quyết định.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gán nhãn và kiểm tra thông tin
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: python3 scripts/rm_report.py label --issue "$ISSUE"

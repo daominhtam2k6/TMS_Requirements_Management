@@ -22,6 +22,7 @@
 | Yêu cầu Must (P0) | [P0-critical](https://github.com/daominhtam2k6/TMS_Requirements_Management/issues?q=is%3Aissue+label%3AP0-critical) |
 | Tiến độ theo giai đoạn | [Milestones](https://github.com/daominhtam2k6/TMS_Requirements_Management/milestones) |
 | Kanban board | [Projects](https://github.com/daominhtam2k6/TMS_Requirements_Management/projects) — xem [hướng dẫn](docs/HUONG_DAN_THIET_LAP.md#bước-6--kanban-board-6-cột) |
+| **Dashboard & báo cáo tuần cho PO** | [Issue #102](https://github.com/daominhtam2k6/TMS_Requirements_Management/issues/102) |
 | Ma trận truy vết | [Traceability Matrix](docs/wiki/Traceability-Matrix.md) · [Wiki](https://github.com/daominhtam2k6/TMS_Requirements_Management/wiki) |
 | Ma trận phụ thuộc tính năng | [Feature Dependency Matrix](docs/wiki/Feature-Dependency-Matrix.md) |
 | Tạo yêu cầu mới | [New issue](https://github.com/daominhtam2k6/TMS_Requirements_Management/issues/new/choose) (4 mẫu) |
@@ -46,7 +47,8 @@ NEED (Epic)  ── nhu cầu stakeholder, có Origin, chỉ số đo thành cô
 | Loại | `type:epic` `type:story` `type:task` · `kind:need` `kind:feature` `kind:use-case` `kind:supplementary` `kind:bug` `kind:change-request` |
 | NEED | `NEED-01` … `NEED-14` (gắn lên mọi FEAT/UC/SUPL truy vết về NEED đó) |
 | Ưu tiên | `P0-critical` (Must) · `P1-high` (Should) · `P2-medium` (Could) · `P3-low` (Won't) |
-| Trạng thái | `status:backlog` → `status:in-analysis` → `status:specified` → `status:in-dev` → `status:in-review` → `status:done` |
+| Trạng thái | `status:backlog` → `status:in-analysis` → `status:specified` → `status:in-dev` → `status:in-review` → `status:done` · `blocked` |
+| Khác | `scope:system-wide` (SUPL áp cho toàn hệ thống, không gắn UC riêng) · `kind:report` |
 | FURPS+ | `furps:functionality` `furps:usability` `furps:reliability` `furps:performance` `furps:supportability` `furps:design` `furps:implementation` `furps:interface` `furps:physical` `furps:legal` |
 
 ## 🗓️ Milestones
@@ -72,18 +74,27 @@ UC theo milestone của FEAT cha; SUPL theo milestone sớm nhất trong các FE
 
 | Workflow | Việc làm |
 |---|---|
-| [`seed-requirements.yml`](.github/workflows/seed-requirements.yml) | Tạo labels, milestones, 101 issues từ [`requirements/tms_requirements.json`](requirements/tms_requirements.json); ghi lại thân issue với task list + cross-reference; gắn UC làm sub-issue của FEAT; sinh lại Traceability Matrix. Chạy khi bấm **Actions → Seed kho yêu cầu → Run workflow**. Chạy lại an toàn. |
+| [`seed-requirements.yml`](.github/workflows/seed-requirements.yml) | Tạo labels, milestones, 101 issues từ [`requirements/tms_requirements.json`](requirements/tms_requirements.json); ghi lại thân issue với task list + cross-reference; gắn UC làm sub-issue của FEAT; sinh lại Traceability Matrix. Chạy khi bấm **Actions → Seed kho yêu cầu → Run workflow**. Chạy lại an toàn, giữ nguyên trạng thái đang có của issue. |
 | [`status-labels.yml`](.github/workflows/status-labels.yml) | Issue đóng → `status:done`; mở lại → `status:in-analysis`; PR có `Closes #n` → `status:in-review`. |
+| [`auto-label-new-issue.yml`](.github/workflows/auto-label-new-issue.yml) | Issue mới → gán nhãn theo mã trong tiêu đề, kế thừa NEED và milestone của FEAT, bình luận các thông tin còn thiếu. |
+| [`weekly-rm-report.yml`](.github/workflows/weekly-rm-report.yml) | 08:00 thứ Hai (giờ Việt Nam) cập nhật Dashboard và đăng báo cáo tuần nhắc tên PO. Chạy tay được bằng **Run workflow**. |
 
 Kanban board, built-in automation của Projects và Wiki cần thao tác trên giao diện: xem **[Hướng dẫn thiết lập](docs/HUONG_DAN_THIET_LAP.md)**.
+
+## ✅ Quy tắc traceability
+
+- Mỗi UC là sub-issue của đúng một FEAT; mỗi FEAT ghi NEED nguồn.
+- Mỗi SUPL ghi FEAT **và** UC liên quan, hoặc mang nhãn `scope:system-wide`.
+- UC chỉ được sang `status:specified` khi có tiêu chí chấp nhận dạng Given/When/Then.
+- Kiểm tra: `python scripts/rm_report.py check` (cần [GitHub CLI](https://cli.github.com)); kết quả cũng nằm ở mục 5 của Dashboard.
 
 ## 📁 Cấu trúc
 
 ```
 .github/ISSUE_TEMPLATE/   4 mẫu: Feature Request, User Story, Bug Report, Change Request
-.github/workflows/        seed-requirements.yml, status-labels.yml
-requirements/             tms_requirements.json (dữ liệu nguồn trích từ Excel Bài 4)
-scripts/                  seed_requirements.py
+.github/workflows/        seed, status-labels, auto-label-new-issue, weekly-rm-report
+requirements/             tms_requirements.json (trích từ Excel Bài 4), bai5_bo_sung.json (tiêu chí chấp nhận, SUPL → UC)
+scripts/                  seed_requirements.py, rm_report.py (kiểm tra GAP, dashboard, báo cáo tuần)
 docs/wiki/                Home, Traceability-Matrix, Feature-Dependency-Matrix (bản để dán vào Wiki)
 docs/HUONG_DAN_THIET_LAP.md  hướng dẫn 8 bước, các bước làm tay
 ```

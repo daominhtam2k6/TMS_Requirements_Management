@@ -1,0 +1,22 @@
+name: Báo cáo RM hằng tuần cho PO
+
+# CS-5.4b: 08:00 thứ Hai (giờ Việt Nam) cập nhật issue Dashboard và đăng báo cáo tuần dạng bình luận.
+# Bình luận nhắc tên PO nên GitHub gửi thông báo (web, và email nếu PO bật email cho thông báo).
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cập nhật dashboard và đăng báo cáo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/rm_report.py weekly
